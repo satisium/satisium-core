@@ -1,0 +1,9 @@
+{
+  "app_id": "TEMPLATE",
+  "nouns": {
+    "PrecisionSample": "Raw domain input passed into src/core/example.ts for bounded normalization.",
+    "NormalizedPrecisionReadout": "Deterministic formatted readout returned by normalizePrecisionSample.",
+    "ExampleView": "Dumb UI presentation component rendering empty, loading, error, and active states.",
+    "ExampleContainer": "Thin client wiring layer connecting state and core logic to ExampleView."
+  }
+}

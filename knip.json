@@ -1,0 +1,28 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/app/**/*.{ts,tsx}",
+    "src/core/**/*.test.ts",
+    "src/components/**/*.isolation.test.tsx",
+    "scripts/**/*.mjs"
+  ],
+  "project": ["src/**/*.{ts,tsx}", "scripts/**/*.mjs"],
+  "ignore": [
+    "src/components/ui/**",
+    "src/components/icons.tsx",
+    "src/lib/hotkeys.ts",
+    "src/lib/motion.ts",
+    "src/lib/nav.ts",
+    "src/lib/routes.ts",
+    "src/hooks/use-hotkey.ts"
+  ],
+  "ignoreDependencies": [
+    "@tailwindcss/typography",
+    "cmdk",
+    "shadcn",
+    "sonner",
+    "tailwindcss",
+    "tw-animate-css",
+    "typescript-eslint"
+  ]
+}

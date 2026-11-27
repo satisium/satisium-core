@@ -1,0 +1,14 @@
+id: example-precision-socket
+route: /
+component: src/components/example.view.tsx
+container: src/components/example.container.tsx
+core: src/core/example.ts
+states:
+  empty:
+    description: No sample loaded; renders muted placeholder copy.
+  loading:
+    description: Pending computation; renders loading indicator.
+  error:
+    description: Invalid or failed computation; renders accessible role="alert" message.
+  active:
+    description: Valid NormalizedPrecisionReadout; renders tabular-nums readout, progress bar, and -5/+5 step controls.

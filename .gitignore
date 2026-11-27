@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js
+.next/
+out/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Testing & Analysis
+coverage/
+.vitest/
+
+# OS & Editor
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts

@@ -1,0 +1,11 @@
+{
+  "app_id": "TEMPLATE",
+  "stage": "alpha",
+  "zones": {
+    "identity": true,
+    "plan": true,
+    "design_sockets": true,
+    "code_separation": true,
+    "opt_in_modules": []
+  }
+}

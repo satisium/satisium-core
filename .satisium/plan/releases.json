@@ -1,0 +1,40 @@
+{
+  "app_id": "TEMPLATE",
+  "current_stage": "alpha",
+  "stages": {
+    "alpha": {
+      "version": "0.1.0-alpha.1",
+      "scope_in": [
+        "Zero-Key Boot with empty .env.local",
+        "Zone 4 pure core/ + dumb *.view.tsx + *.fixtures.ts + *.container.tsx",
+        "Quiet Precision OKLCH token baseline"
+      ],
+      "scope_out": [
+        "Production analytics dashboards",
+        "Custom subdomain DNS",
+        "Public launch announcements"
+      ]
+    },
+    "beta": {
+      "version": "0.1.0-beta.1",
+      "scope_in": [
+        "PostHog /ingest reverse proxy and consent gating",
+        "PostHog exception capture",
+        "Discord feedback channel and core user flow tests"
+      ],
+      "scope_out": [
+        "Paid tiers or sponsorships",
+        "External marketing campaigns"
+      ]
+    },
+    "v1": {
+      "version": "1.0.0",
+      "scope_in": [
+        "Custom *.satisium.com subdomain DNS",
+        "6 ecosystem PostHog super-properties verified",
+        "OG card, JSON-LD, robots.txt, sitemap.xml, llms.txt, and legal pages live"
+      ],
+      "scope_out": ["Undeclared Zone 5 integrations"]
+    }
+  }
+}
