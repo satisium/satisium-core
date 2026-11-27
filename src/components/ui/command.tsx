@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import { Command as CommandPrimitive } from "cmdk";
+import { cn } from "cn";
 
-import { cn } from "@/lib/utils";
 import {
   Dialog,
   DialogContent,
@@ -38,11 +38,12 @@ function CommandDialog({
   className,
   showCloseButton = false,
   ...props
-}: React.ComponentProps<typeof Dialog> & {
+}: Omit<React.ComponentProps<typeof Dialog>, "children"> & {
   title?: string;
   description?: string;
   className?: string;
   showCloseButton?: boolean;
+  children: React.ReactNode;
 }) {
   return (
     <Dialog {...props}>
@@ -68,8 +69,8 @@ function CommandInput({
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Input>) {
   return (
-    <div data-slot="command-input-wrapper" className="p-0 pb-0">
-      <InputGroup className="h-12 rounded-2xl border-none bg-background">
+    <div data-slot="command-input-wrapper" className="p-1 pb-0">
+      <InputGroup className="h-9 bg-input/30">
         <CommandPrimitive.Input
           data-slot="command-input"
           className={cn(
@@ -78,7 +79,7 @@ function CommandInput({
           )}
           {...props}
         />
-        <InputGroupAddon className="flex items-center">
+        <InputGroupAddon>
           <HugeiconsIcon
             icon={SearchIcon}
             strokeWidth={2}
@@ -142,7 +143,7 @@ function CommandSeparator({
   return (
     <CommandPrimitive.Separator
       data-slot="command-separator"
-      className={cn("my-1 h-px bg-border", className)}
+      className={cn("my-1 h-px bg-border/50", className)}
       {...props}
     />
   );
