@@ -1,0 +1,45 @@
+"use client";
+
+import posthog from "posthog-js";
+import { PostHogProvider } from "posthog-js/react";
+import { useEffect } from "react";
+import { siteConfig } from "@/config/site";
+import { useConsent } from "@/lib/consent";
+import { hasConsent } from "@/lib/consent-utils";
+import { env } from "@/lib/env";
+
+export function CSPostHogProvider({ children }: { children: React.ReactNode }) {
+  const { status } = useConsent();
+  const posthogKey =
+    env.NEXT_PUBLIC_POSTHOG_KEY ?? env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
+
+  useEffect(() => {
+    if (!posthogKey) return;
+
+    if (status === "accepted" || hasConsent()) {
+      posthog.init(posthogKey, {
+        api_host: "/ingest",
+        ui_host: env.NEXT_PUBLIC_POSTHOG_HOST,
+        capture_pageview: false,
+        capture_pageleave: true,
+        capture_exceptions: true,
+        person_profiles: "identified_only",
+        disable_session_recording: true,
+        cross_subdomain_cookie: true,
+      });
+
+      posthog.register({
+        ecosystem: siteConfig.ecosystem,
+        pillar: siteConfig.pillar,
+        cluster: siteConfig.cluster,
+        product_type: siteConfig.productType,
+        app_id: siteConfig.appId,
+        app_name: siteConfig.appName,
+      });
+    } else {
+      posthog.opt_out_capturing();
+    }
+  }, [status, posthogKey]);
+
+  return <PostHogProvider client={posthog}>{children}</PostHogProvider>;
+}
