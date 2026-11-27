@@ -1,0 +1,29 @@
+{
+  "app_id": "TEMPLATE",
+  "current_stage": "alpha",
+  "gates": {
+    "alpha": {
+      "zero_key_boot_verified": "pending",
+      "headless_core_isolated": "pending",
+      "dumb_ui_boundaries_passing": "pending",
+      "smoke_tests_passing": "pending"
+    },
+    "beta": {
+      "posthog_proxy_and_consent_live": "pending",
+      "posthog_error_tracking_active": "pending",
+      "discord_feedback_channel_live": "pending",
+      "core_user_flows_tested": "pending"
+    },
+    "v1": {
+      "custom_subdomain_dns_live": "pending",
+      "posthog_6_super_properties_verified": "pending",
+      "og_card_visually_verified": "pending",
+      "seo_json_ld_and_robots_verified": "pending",
+      "llms_txt_live": "pending",
+      "legal_pages_live": "pending",
+      "changelog_and_version_tagged": "pending",
+      "added_to_satisium_app_switcher": "pending",
+      "discord_and_x_launch_posted": "pending"
+    }
+  }
+}

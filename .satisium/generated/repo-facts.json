@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-11-27T13:06:41.832Z",
+  "app_routes": [
+    "/api/health",
+    "/api/og",
+    "/cookies",
+    "/llms.txt",
+    "/",
+    "/privacy",
+    "/terms"
+  ],
+  "core_files": ["src/core/example.ts"],
+  "env_example_keys": [
+    "NEXT_PUBLIC_APP_URL",
+    "NEXT_PUBLIC_SITE_URL",
+    "NEXT_PUBLIC_POSTHOG_KEY",
+    "NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN",
+    "NEXT_PUBLIC_POSTHOG_HOST"
+  ],
+  "package_scripts": [
+    "dev",
+    "build",
+    "start",
+    "lint",
+    "format",
+    "format:check",
+    "typecheck",
+    "knip",
+    "test",
+    "doctor",
+    "doctor:release",
+    "context:sync",
+    "analyze",
+    "prepare"
+  ],
+  "vitest_test_files": [
+    "src/components/example.isolation.test.tsx",
+    "src/core/example.test.ts"
+  ],
+  "vitest_test_count": 3
+}
