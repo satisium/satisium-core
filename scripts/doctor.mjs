@@ -123,6 +123,7 @@ function runInvariants() {
     "src/components/icons.tsx",
     "src/components/satisium-logo.tsx",
     "src/app/globals.css",
+    "src/app/satisium-tokens.css",
   ]);
   const uiFiles = [
     ...walk(path.join(root, "src/components"), (f) => /\.(ts|tsx)$/.test(f)),
