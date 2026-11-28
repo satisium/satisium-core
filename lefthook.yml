@@ -9,6 +9,15 @@ pre-commit:
       glob: "*.{ts,tsx,js,jsx,mjs}"
       run: pnpm exec eslint --fix {staged_files}
       stage_fixed: true
+    guard-branch:
+      run: node scripts/guard-branch.mjs
+    guard-secrets:
+      run: node scripts/guard-secrets.mjs
+
+pre-push:
+  commands:
+    guard-branch:
+      run: node scripts/guard-branch.mjs
 
 commit-msg:
   commands:

@@ -5,6 +5,7 @@ export default defineConfig({
   test: {
     include: [
       "src/core/**/*.test.ts",
+      "src/lib/**/*.test.ts",
       "src/components/**/*.isolation.test.tsx",
     ],
     environment: "node",

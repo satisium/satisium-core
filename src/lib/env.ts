@@ -18,6 +18,8 @@ const clientSchema = z.object({
   NEXT_PUBLIC_POSTHOG_HOST: z
     .preprocess(emptyToUndefined, z.string().url().optional())
     .default("https://us.i.posthog.com"),
+  NEXT_PUBLIC_GA_MEASUREMENT_ID: optionalString,
+  NEXT_PUBLIC_VERCEL_ENV: optionalString,
 });
 
 const serverSchema = z.object({
@@ -33,6 +35,8 @@ const clientRaw = {
   NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN:
     process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN,
   NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST,
+  NEXT_PUBLIC_GA_MEASUREMENT_ID: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID,
+  NEXT_PUBLIC_VERCEL_ENV: process.env.NEXT_PUBLIC_VERCEL_ENV,
 };
 
 function parse<T extends z.ZodTypeAny>(
