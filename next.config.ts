@@ -36,6 +36,9 @@ const nextConfig: NextConfig = {
         key: "Content-Security-Policy",
         value: buildCsp(),
       },
+      ...(process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production"
+        ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
+        : []),
     ];
 
     return [

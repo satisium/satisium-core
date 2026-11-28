@@ -29,6 +29,8 @@ export function buildCsp({
     "https://cdn.jsdelivr.net",
     "https://www.googletagmanager.com",
     "https://www.google-analytics.com",
+    "https://*.google-analytics.com",
+    "https://*.analytics.google.com",
     "https://region1.google-analytics.com",
     "https://vitals.vercel-insights.com",
     "https://va.vercel-scripts.com",

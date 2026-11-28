@@ -4,6 +4,7 @@ import posthog from "posthog-js";
 import { PostHogProvider } from "posthog-js/react";
 import { useEffect } from "react";
 import { siteConfig } from "@/config/site";
+import { initGa4, isAnalyticsEnabled, updateGa4Consent } from "@/lib/analytics";
 import { useConsent } from "@/lib/consent";
 import { hasConsent } from "@/lib/consent-utils";
 import { env } from "@/lib/env";
@@ -12,11 +13,26 @@ export function CSPostHogProvider({ children }: { children: React.ReactNode }) {
   const { status } = useConsent();
   const posthogKey =
     env.NEXT_PUBLIC_POSTHOG_KEY ?? env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
+  const gaId = env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
   useEffect(() => {
+    if (!isAnalyticsEnabled()) return;
+
+    const analyticsGranted = status === "accepted" || hasConsent();
+
+    if (gaId) {
+      initGa4(gaId, {
+        app_id: siteConfig.appId,
+        app_name: siteConfig.appName,
+        pillar: siteConfig.pillar,
+        cluster: siteConfig.cluster,
+      });
+      updateGa4Consent(analyticsGranted);
+    }
+
     if (!posthogKey) return;
 
-    if (status === "accepted" || hasConsent()) {
+    if (analyticsGranted) {
       posthog.init(posthogKey, {
         api_host: "/ingest",
         ui_host: env.NEXT_PUBLIC_POSTHOG_HOST,
@@ -39,7 +55,7 @@ export function CSPostHogProvider({ children }: { children: React.ReactNode }) {
     } else {
       posthog.opt_out_capturing();
     }
-  }, [status, posthogKey]);
+  }, [status, posthogKey, gaId]);
 
   return <PostHogProvider client={posthog}>{children}</PostHogProvider>;
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T06:10:26.653Z",
+  "generated_at": "2026-11-28T09:56:12.938Z",
   "app_routes": [
     "/api/health",
     "/api/og",
@@ -15,7 +15,9 @@
     "NEXT_PUBLIC_SITE_URL",
     "NEXT_PUBLIC_POSTHOG_KEY",
     "NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN",
-    "NEXT_PUBLIC_POSTHOG_HOST"
+    "NEXT_PUBLIC_POSTHOG_HOST",
+    "NEXT_PUBLIC_GA_MEASUREMENT_ID",
+    "NEXT_PUBLIC_VERCEL_ENV"
   ],
   "package_scripts": [
     "dev",
@@ -37,7 +39,8 @@
   ],
   "vitest_test_files": [
     "src/components/example.isolation.test.tsx",
-    "src/core/example.test.ts"
+    "src/core/example.test.ts",
+    "src/lib/__tests__/analytics.test.ts"
   ],
-  "vitest_test_count": 3
+  "vitest_test_count": 5
 }
