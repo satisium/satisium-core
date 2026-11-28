@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T16:05:09.434Z",
+  "generated_at": "2026-11-28T06:10:26.653Z",
   "app_routes": [
     "/api/health",
     "/api/og",
@@ -30,6 +30,8 @@
     "doctor",
     "doctor:release",
     "context:sync",
+    "spine:validate",
+    "spine:sync",
     "analyze",
     "prepare"
   ],
