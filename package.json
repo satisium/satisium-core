@@ -20,6 +20,8 @@
     "doctor": "node scripts/doctor.mjs",
     "doctor:release": "node scripts/doctor.mjs --release",
     "context:sync": "node scripts/context-sync.mjs",
+    "spine:validate": "node scripts/sync-spine.mjs --validate",
+    "spine:sync": "node scripts/sync-spine.mjs",
     "analyze": "ANALYZE=true next build",
     "prepare": "lefthook install"
   },

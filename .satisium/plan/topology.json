@@ -7,5 +7,6 @@
     "design_sockets": true,
     "code_separation": true,
     "opt_in_modules": []
-  }
+  },
+  "spine_overrides": []
 }
