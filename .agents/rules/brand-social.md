@@ -12,10 +12,10 @@ description: "Apply whenever creating brand lockups, social assets, Discord chan
 - **Signature Accent:** `#f2470c` (Vermillion) on monochrome Quiet Precision baseline (`#f8f8f8` / `#090809`).
 - **Primary Handle:** `@iamsatish4564` on X (`https://x.com/iamsatish4564`).
 
-## Monetization & Ad-Ban Policy
+## Monetization & Sponsor Policy
 
-- **Zero Display Ad Networks:** Google AdSense, Carbon Ads, and programmatic banners are strictly banned in all tools and workspaces.
-- Only house cross-promotion (linking to other Satisium Design tools) or curated monochrome direct sponsorships on high-traffic public pages are allowed.
+- **Zero Display Ad Networks:** Programmatic display ad networks (e.g., Google AdSense, Carbon Ads), popups, and third-party ad trackers are permanently banned.
+- **Env-Gated Native Sponsors:** Prioritize house cross-promotion (`Satisium UI Pro`, `Tweak`). Static, privacy-respecting native sponsor slots are allowed on official `*.satisium.com` deployments only when explicitly env-gated, and **MUST** remain disabled by default on local Zero-Key Boot and third-party forks.
 
 ## Discord Community Spec
 

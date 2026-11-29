@@ -7,7 +7,7 @@ description: "Apply whenever creating branches, PR descriptions, changelogs, rel
 
 ## Trunk-Based Workflow
 
-- Solo trunk-based development: `main` is always production and auto-deploys to Vercel.
+- Solo trunk-based development: `main` is always production and auto-deploys to Cloudflare Pages (Gear 1) or Cloudflare Workers (Gear 2), with isolated PR preview URLs (`X-Robots-Tag: noindex, nofollow`).
 - Work in short-lived branches (`feat/*`, `fix/*`, `chore/*`) → open PR → **Squash & Merge** → delete branch immediately after merge.
 
 ## Commit & Tag Conventions

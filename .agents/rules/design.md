@@ -31,10 +31,15 @@ Every Satisium Design tool shares the same visual DNA:
 
 ## Motion & Accessibility
 
-- Use Apple-style **interruptible motion** (spring-driven or cancelable CSS/WAAPI transitions with responsive, non-blocking curves).
-- Enforce strict **`prefers-reduced-motion` support**: disable or collapse non-essential motion when `(prefers-reduced-motion: reduce)` matches.
+- Use Apple-style **interruptible motion** (spring-driven or cancelable CSS/WAAPI transitions with responsive, non-blocking curves) and strict **`prefers-reduced-motion` support**.
+- **Motion & Graphics Selection Matrix:**
+  - **CSS Transitions / Keyframes:** Hover, focus, and simple state flips (zero JS overhead).
+  - **`motion/react`:** Interactive UI, sheets, and interruptible layout choreography.
+  - **`GSAP`:** Complex timelines or scroll choreography (opt-in only).
+  - **`Three.js / GLSL`:** Ambient shaders or 3D product mockups (lazy-loaded canvas).
+  - **Imperative RAF (`TrackConductor`):** 120fps scrubbers/canvas clocks bypassing React re-renders.
 
 ## Monetization & Sponsorships
 
-- **Ban display ad networks** (Google AdSense, Carbon Ads, programmatic banners) inside tools and workspaces.
-- Only allow house cross-promotion (linking to other Satisium Design tools) or curated, monochrome direct sponsorships on high-traffic public pages.
+- **Ban display ad networks:** Programmatic display ad networks (Google AdSense, Carbon Ads), popups, and third-party ad trackers are permanently banned.
+- **Env-gated native sponsors:** House cross-promotion is prioritized; static, privacy-respecting native sponsor slots are allowed on official `*.satisium.com` deployments only when env-gated and disabled by default on local Zero-Key Boot and forks.
