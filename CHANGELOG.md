@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/satisium/satisium-core/compare/v1.0.0...v1.1.0) (2026-11-29)
+
+
+### Features
+
+* add infra rule and harden analytics, CSP, env, and next.config.ts ([#7](https://github.com/satisium/satisium-core/issues/7)) ([38178f5](https://github.com/satisium/satisium-core/commit/38178f5095d8ea79c78153ae3b650ee122f051de))
+
 ## 1.0.0 (2026-11-28)
 
 
