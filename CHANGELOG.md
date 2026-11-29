@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/satisium/satisium-core/compare/v1.1.0...v1.2.0) (2026-11-29)
+
+
+### Features
+
+* lock Canon v2.0.0 env contract, static _headers generator, and docs ([#9](https://github.com/satisium/satisium-core/issues/9)) ([ed5c98b](https://github.com/satisium/satisium-core/commit/ed5c98b6754893ae52a27e3faaad6bc37125f2b1))
+
 ## [1.1.0](https://github.com/satisium/satisium-core/compare/v1.0.0...v1.1.0) (2026-11-29)
 
 ### Features
