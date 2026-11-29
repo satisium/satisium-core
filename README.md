@@ -1,28 +1,45 @@
 # `satisium-core` — Satisium Design Starter Template
 
-Reusable, zero-bloat Next.js App Router starter template for **Satisium Design** products (`Tweak`, `Motion`, `Color`, `Type`, `Surface`, etc.).
+Reusable, zero-bloat Next.js 16 (App Router) + React 19 + TypeScript (strict) starter template for **Satisium Design** products.
 
-## Stack
+## Prerequisites
 
-- **Framework:** Next.js 16 (App Router) + React 19 + TypeScript (strict)
-- **Styling & UI:** Tailwind CSS v4 + OKLCH semantic tokens + `shadcn/ui` (`radix-maia` + `hugeicons`)
-- **Architecture:** 5-Zone Hollow App Skeleton (`config/site.ts`, `.satisium/`, OKLCH sockets, `core/` / `*.view.tsx` / `*.fixtures.ts` / `*.container.tsx`)
-- **Tooling:** `pnpm`, ESLint AST guardrails, Prettier, `knip`, Vitest, Lefthook, Commitlint
+- **Node.js** `>= 22`
+- **pnpm** (`corepack enable`)
 
-## Local Development
+## 3-Command Zero-Key Boot
+
+The app boots, lints, typechecks, tests, and builds cleanly with no `.env.local` (all variables in `.env.example` are optional):
 
 ```bash
 pnpm install
+pnpm run doctor
 pnpm dev
 ```
 
-Zero-Key Boot: the app boots, lints, typechecks, tests, and builds cleanly with no `.env.local`.
+## Directory & Ownership Map
+
+Ownership is enforced by `spine-manifest.json`:
+
+- **`app_owned` (Product-Owned):**
+  - `src/core/` — 100% pure TypeScript domain logic (zero React/DOM imports)
+  - `src/config/site.ts` — Single source of truth for product metadata, domain, and branding
+  - `src/app/globals.css`, `src/app/layout.tsx`, `src/app/page.tsx`, `src/lib/routes.ts`, `src/lib/nav.ts`, `src/lib/env.ts`, `src/lib/events.ts`, `.satisium/plan/`, `.satisium/readiness.json`
+- **`umbrella_owned` (Spine-Synced):**
+  - `.agents/rules/` — Engineering, design, git, GitHub, infra, brand, and SEO/analytics rules
+  - `src/lib/csp.mjs`, `src/lib/analytics.ts`, `src/components/analytics-provider.tsx`, `src/components/consent-banner.tsx`
+  - `public/_headers` (generated via `pnpm gen:headers`), `src/app/satisium-tokens.css`, legal pages, `scripts/doctor.mjs`
+
+## Deployment Gears (Cloudflare)
+
+- **Gear 1 (Static Cloudflare Pages):** Enable `output: "export"` in `next.config.ts`, generate `public/_headers` via `pnpm gen:headers` (since static exports ignore Next.js `headers()`), and avoid runtime `/api/*` routes.
+- **Gear 2 (Cloudflare Workers via `@opennextjs/cloudflare`):** Keep `output: "export"` unset so runtime `headers()`, `/api/*` routes, and `/ingest` PostHog reverse-proxy rewrites execute at the edge.
 
 ## Verification
 
 ```bash
+pnpm gen:headers         # regenerate public/_headers from src/lib/csp.mjs
+pnpm spine:validate      # verify spine-manifest.json paths & ownership
 pnpm context:sync        # refresh .satisium/generated/repo-facts.json
 pnpm run doctor          # lint, typecheck, knip, test, build, invariants
-pnpm run doctor:release  # doctor + .satisium/readiness.json stage gate check
-pnpm audit --audit-level=high
 ```

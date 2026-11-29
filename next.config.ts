@@ -1,3 +1,7 @@
+// Gear 1 (Static Cloudflare Pages): set `output: "export"`, serve security headers via
+// `public/_headers` (`pnpm gen:headers`), and omit runtime `/api/*` routes.
+// Gear 2 (Cloudflare Workers via `@opennextjs/cloudflare`): omit `output: "export"` to enable
+// runtime `headers()` and `/ingest` PostHog reverse-proxy rewrites below.
 import withBundleAnalyzer from "@next/bundle-analyzer";
 import type { NextConfig } from "next";
 import { buildCsp } from "./src/lib/csp.mjs";

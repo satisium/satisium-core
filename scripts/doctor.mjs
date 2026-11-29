@@ -158,6 +158,13 @@ function runInvariants() {
     }
   }
 
+  // 6. Required infra & security header artifacts exist on disk
+  for (const reqFile of [".agents/rules/infra.md", "public/_headers"]) {
+    if (!fs.existsSync(path.join(root, reqFile))) {
+      failures.push(`Missing required file on disk: "${reqFile}".`);
+    }
+  }
+
   if (failures.length > 0) {
     for (const f of failures) console.error(`  ✗ ${f}`);
     return false;
@@ -168,6 +175,9 @@ function runInvariants() {
   console.log("  ✓ OKLCH token purity (no raw hex or Tailwind gray scales)");
   console.log(
     '  ✓ Typed ROUTES check (no hardcoded href="/..." in src/components)',
+  );
+  console.log(
+    "  ✓ Required infra artifacts (.agents/rules/infra.md, public/_headers)",
   );
   return true;
 }
