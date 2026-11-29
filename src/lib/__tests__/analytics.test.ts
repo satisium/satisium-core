@@ -8,6 +8,15 @@ describe("analytics helpers", () => {
     expect(isAnalyticsEnabled("production", "development")).toBe(false);
     expect(isAnalyticsEnabled("production", "production")).toBe(true);
     expect(isAnalyticsEnabled("production", undefined)).toBe(true);
+    expect(
+      isAnalyticsEnabled("production", undefined, "preview", undefined),
+    ).toBe(false);
+    expect(
+      isAnalyticsEnabled("production", undefined, "production", "feat/test"),
+    ).toBe(false);
+    expect(
+      isAnalyticsEnabled("production", undefined, "production", "main"),
+    ).toBe(true);
   });
 
   it("safely no-ops track and captureError when analytics is disabled", () => {

@@ -10,12 +10,14 @@ declare global {
 export function isAnalyticsEnabled(
   nodeEnv: string | undefined = process.env.NODE_ENV,
   vercelEnv: string | undefined = process.env.NEXT_PUBLIC_VERCEL_ENV,
+  appEnv: string | undefined = process.env.NEXT_PUBLIC_APP_ENV,
+  cfPagesBranch: string | undefined = process.env.NEXT_PUBLIC_CF_PAGES_BRANCH,
 ): boolean {
-  return (
-    nodeEnv === "production" &&
-    vercelEnv !== "preview" &&
-    vercelEnv !== "development"
-  );
+  if (nodeEnv !== "production") return false;
+  if (appEnv && appEnv !== "production") return false;
+  if (cfPagesBranch && cfPagesBranch !== "main") return false;
+  if (vercelEnv && vercelEnv !== "production") return false;
+  return true;
 }
 
 export function initGa4(

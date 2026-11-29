@@ -2,10 +2,27 @@ import withBundleAnalyzer from "@next/bundle-analyzer";
 import type { NextConfig } from "next";
 import { buildCsp } from "./src/lib/csp.mjs";
 
+const isNonProdDeployment =
+  (Boolean(process.env.NEXT_PUBLIC_APP_ENV) &&
+    process.env.NEXT_PUBLIC_APP_ENV !== "production") ||
+  (Boolean(process.env.CF_PAGES_BRANCH) &&
+    process.env.CF_PAGES_BRANCH !== "main") ||
+  (Boolean(process.env.NEXT_PUBLIC_CF_PAGES_BRANCH) &&
+    process.env.NEXT_PUBLIC_CF_PAGES_BRANCH !== "main") ||
+  (Boolean(process.env.VERCEL_ENV) && process.env.VERCEL_ENV !== "production");
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
+    // Unoptimized by default for Gear 1 Cloudflare Pages static export & Free Workers compatibility
+    unoptimized: true,
     formats: ["image/avif", "image/webp"],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "assets.satisium.com",
+      },
+    ],
   },
   async rewrites() {
     return [
@@ -36,7 +53,7 @@ const nextConfig: NextConfig = {
         key: "Content-Security-Policy",
         value: buildCsp(),
       },
-      ...(process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production"
+      ...(isNonProdDeployment
         ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
         : []),
     ];

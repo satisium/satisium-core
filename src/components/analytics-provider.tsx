@@ -34,8 +34,8 @@ export function CSPostHogProvider({ children }: { children: React.ReactNode }) {
 
     if (analyticsGranted) {
       posthog.init(posthogKey, {
-        api_host: "/ingest",
-        ui_host: env.NEXT_PUBLIC_POSTHOG_HOST,
+        api_host: env.NEXT_PUBLIC_POSTHOG_HOST,
+        ui_host: "https://us.posthog.com",
         capture_pageview: false,
         capture_pageleave: true,
         capture_exceptions: true,
