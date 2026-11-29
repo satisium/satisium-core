@@ -14,6 +14,7 @@
 - **Zone 3 (Design Sockets):** OKLCH semantic tokens only. No raw hex values, raw Tailwind gray scales, or Tailwind slash-opacity modifiers.
 - **Zone 4 (Strict Code Separation):**
   - `src/core/` — 100% pure TypeScript. Zero React, DOM, `window`, `document`, or browser API imports.
+  - **Clean Extraction Seams:** `src/lib/*` platform utilities (`src/lib/analytics.ts`, `src/lib/csp.mjs`, `src/lib/env.ts`, `src/lib/logger.ts`, `src/lib/consent-utils.ts`, `src/lib/motion.ts`) must never import product code from `src/core/*`.
   - `*.view.tsx` — Dumb UI. Receives props and manages ephemeral visual state only. Zero `useEffect`, `fetch`, `localStorage`, stores, or router hooks.
   - `*.fixtures.ts` — Deterministic mock states (`empty`, `loading`, `error`, `active`) for every view.
   - `*.container.tsx` — Thin wiring glue connecting state, routing, and data to `*.view.tsx`.
