@@ -13,4 +13,4 @@ permissions:
 
 jobs:
   ci:
-    uses: satisium/.github/.github/workflows/ci.yml@main
+    uses: satisium/.github/.github/workflows/ci.yml@v1
