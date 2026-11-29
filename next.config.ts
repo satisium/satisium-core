@@ -17,6 +17,11 @@ const isNonProdDeployment =
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  env: {
+    ...(process.env.CF_PAGES_BRANCH
+      ? { NEXT_PUBLIC_CF_PAGES_BRANCH: process.env.CF_PAGES_BRANCH }
+      : {}),
+  },
   images: {
     // Unoptimized by default for Gear 1 Cloudflare Pages static export & Free Workers compatibility
     unoptimized: true,
@@ -49,6 +54,10 @@ const nextConfig: NextConfig = {
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       { key: "X-Frame-Options", value: "DENY" },
+      {
+        key: "Permissions-Policy",
+        value: "camera=(), microphone=(), geolocation=()",
+      },
       {
         key: "Strict-Transport-Security",
         value: "max-age=63072000; includeSubDomains; preload",

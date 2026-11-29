@@ -18,6 +18,7 @@
     "knip": "knip",
     "test": "vitest run",
     "doctor": "node scripts/doctor.mjs",
+    "doctor:invariants": "node scripts/doctor.mjs --invariants-only",
     "doctor:release": "node scripts/doctor.mjs --release",
     "context:sync": "node scripts/context-sync.mjs",
     "gen:headers": "node scripts/gen-headers.mjs",

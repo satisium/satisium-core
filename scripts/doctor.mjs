@@ -4,6 +4,7 @@ import path from "node:path";
 
 const root = process.cwd();
 const isRelease = process.argv.includes("--release");
+const invariantsOnly = process.argv.includes("--invariants-only");
 
 function walk(dir, filterFn) {
   if (!fs.existsSync(dir)) return [];
@@ -51,6 +52,7 @@ function runInvariants() {
     Array.from(envSrc.matchAll(/(NEXT_PUBLIC_[A-Z0-9_]+)\s*:/g), (m) => m[1]),
   );
   for (const k of exampleKeys) {
+    if (!k.startsWith("NEXT_PUBLIC_")) continue;
     if (!codeKeys.has(k)) {
       failures.push(
         `Env parity failed: ${k} in .env.example is missing from src/lib/env.ts.`,
@@ -189,6 +191,12 @@ const checks = [
   { name: "test", args: ["test"] },
   { name: "build", args: ["build"] },
 ];
+
+if (invariantsOnly) {
+  console.log("\n▶ Running repository invariants...");
+  const invPassed = runInvariants();
+  process.exit(invPassed ? 0 : 1);
+}
 
 const results = [];
 let hasFailure = false;

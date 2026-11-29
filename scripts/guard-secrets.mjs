@@ -12,6 +12,9 @@ const RULES = [
   { name: "AWS Access Key ID", regex: /\bAKIA[0-9A-Z]{16}\b/g },
   { name: "Stripe Live Key", regex: /\b[rs]k_live_[A-Za-z0-9]{20,}\b/g },
   { name: "PostHog Personal API Key", regex: /\bphx_[A-Za-z0-9]{20,}\b/g },
+  { name: "PostHog Project Token", regex: /\bphc_[A-Za-z0-9]{10,}\b/g },
+  { name: "Anthropic API Key", regex: /\bsk-ant-[A-Za-z0-9_-]{20,}\b/g },
+  { name: "OpenAI Project Key", regex: /\bsk-proj-[A-Za-z0-9_-]{20,}\b/g },
   {
     name: "Private Key Block",
     regex: /-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----/g,
@@ -33,6 +36,14 @@ const findings = [];
 
 for (const rel of files) {
   if (rel === "scripts/guard-secrets.mjs") continue;
+  const base = path.basename(rel);
+  if (
+    (base === ".env" || base.startsWith(".env.")) &&
+    base !== ".env.example"
+  ) {
+    findings.push(`${rel}: staged .env file is forbidden (use .env.example)`);
+    continue;
+  }
   const abs = path.resolve(process.cwd(), rel);
   if (!fs.existsSync(abs) || !fs.statSync(abs).isFile()) continue;
 
