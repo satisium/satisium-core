@@ -1,8 +1,8 @@
 /**
  * lib/csp.mjs — single source of truth for the Content-Security-Policy header.
  *
- * Adding an integration? Add its origins here (and note it in §22),
- * never by patching a raw string inside next.config.mjs.
+ * Adding an integration? Add its origins here,
+ * never by patching a raw string inside next.config.ts.
  */
 export function buildCsp({
   extraConnect = [],
@@ -12,11 +12,12 @@ export function buildCsp({
   const errorTracking = Boolean(
     process.env.SENTRY_DSN || process.env.NEXT_PUBLIC_SENTRY_DSN,
   );
+  const isDev = process.env.NODE_ENV !== "production";
 
   const script = [
     "'self'",
     "'unsafe-inline'",
-    "'unsafe-eval'",
+    ...(isDev ? ["'unsafe-eval'"] : []),
     "https://www.googletagmanager.com",
     "https://us-assets.i.posthog.com",
     ...extraScript,
@@ -49,7 +50,7 @@ export function buildCsp({
       "media-src 'self' https://assets.satisium.com",
       `connect-src ${connect.join(" ")}`,
       `frame-src ${["'self'", ...extraFrame].join(" ")}`,
-      "frame-ancestors 'self'",
+      "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
       "object-src 'none'",
