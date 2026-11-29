@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/satisium/satisium-core/compare/v1.2.0...v1.2.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* enforce doctor invariants in CI, fix CSP/header parity, and harden secret guard ([#12](https://github.com/satisium/satisium-core/issues/12)) ([5df8797](https://github.com/satisium/satisium-core/commit/5df879773ee39a6dcda4f5e04f91787b16e0f08c))
+
 ## [1.2.0](https://github.com/satisium/satisium-core/compare/v1.1.0...v1.2.0) (2026-11-29)
 
 
