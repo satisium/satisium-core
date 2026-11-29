@@ -16,9 +16,20 @@ const clientSchema = z.object({
   NEXT_PUBLIC_POSTHOG_KEY: optionalString,
   NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: optionalString,
   NEXT_PUBLIC_POSTHOG_HOST: z
-    .preprocess(emptyToUndefined, z.string().url().optional())
+    .preprocess(
+      emptyToUndefined,
+      z
+        .string()
+        .refine(
+          (val) => val.startsWith("/") || URL.canParse(val),
+          "Must be a valid URL or relative path starting with /",
+        )
+        .optional(),
+    )
     .default("https://us.i.posthog.com"),
   NEXT_PUBLIC_GA_MEASUREMENT_ID: optionalString,
+  NEXT_PUBLIC_APP_ENV: optionalString,
+  NEXT_PUBLIC_CF_PAGES_BRANCH: optionalString,
   NEXT_PUBLIC_VERCEL_ENV: optionalString,
 });
 
@@ -36,6 +47,8 @@ const clientRaw = {
     process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN,
   NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST,
   NEXT_PUBLIC_GA_MEASUREMENT_ID: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID,
+  NEXT_PUBLIC_APP_ENV: process.env.NEXT_PUBLIC_APP_ENV,
+  NEXT_PUBLIC_CF_PAGES_BRANCH: process.env.NEXT_PUBLIC_CF_PAGES_BRANCH,
   NEXT_PUBLIC_VERCEL_ENV: process.env.NEXT_PUBLIC_VERCEL_ENV,
 };
 

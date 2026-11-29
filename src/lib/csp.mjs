@@ -9,7 +9,6 @@ export function buildCsp({
   extraScript = [],
   extraFrame = [],
 } = {}) {
-  const analytics = Boolean(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN);
   const errorTracking = Boolean(
     process.env.SENTRY_DSN || process.env.NEXT_PUBLIC_SENTRY_DSN,
   );
@@ -19,24 +18,21 @@ export function buildCsp({
     "'unsafe-inline'",
     "'unsafe-eval'",
     "https://www.googletagmanager.com",
-    "https://va.vercel-scripts.com",
+    "https://us-assets.i.posthog.com",
     ...extraScript,
   ];
 
   const connect = [
     "'self'",
     "https://api.github.com",
-    "https://cdn.jsdelivr.net",
+    "https://assets.satisium.com",
     "https://www.googletagmanager.com",
     "https://www.google-analytics.com",
     "https://*.google-analytics.com",
     "https://*.analytics.google.com",
     "https://region1.google-analytics.com",
-    "https://vitals.vercel-insights.com",
-    "https://va.vercel-scripts.com",
-    ...(analytics
-      ? ["https://us.i.posthog.com", "https://us-assets.i.posthog.com"]
-      : []),
+    "https://us.i.posthog.com",
+    "https://us-assets.i.posthog.com",
     ...(errorTracking
       ? ["https://*.ingest.sentry.io", "https://*.ingest.us.sentry.io"]
       : []),
@@ -48,9 +44,9 @@ export function buildCsp({
       "default-src 'self'",
       `script-src ${script.join(" ")}`,
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https: https://www.google-analytics.com https://region1.google-analytics.com",
+      "img-src 'self' data: blob: https://assets.satisium.com https://www.google-analytics.com https://region1.google-analytics.com https:",
       "font-src 'self' data: https:",
-      "media-src 'self' https://cdn.jsdelivr.net",
+      "media-src 'self' https://assets.satisium.com",
       `connect-src ${connect.join(" ")}`,
       `frame-src ${["'self'", ...extraFrame].join(" ")}`,
       "frame-ancestors 'self'",
