@@ -4,7 +4,6 @@
   "umbrella_owned": [
     ".github/workflows/ci.yml",
     ".github/workflows/deploy.yml",
-    ".github/workflows/release.yml",
     ".github/CODEOWNERS",
     ".github/dependabot.yml",
     "AGENTS.md",
