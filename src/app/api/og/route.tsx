@@ -5,6 +5,8 @@ import type { NextRequest } from "next/server";
 import { siteConfig } from "@/config/site";
 import { logger } from "@/lib/logger";
 
+export const dynamic = "force-static";
+
 async function loadFont() {
   const fontPath = path.join(
     process.cwd(),
