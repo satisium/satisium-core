@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/satisium/satisium-core/compare/v1.2.2...v1.3.0) (2026-11-30)
+
+
+### Features
+
+* **ci:** add Direct Upload deploy template and sync Gear 1 infra docs ([#16](https://github.com/satisium/satisium-core/issues/16)) ([e12fcfb](https://github.com/satisium/satisium-core/commit/e12fcfb9881942fa82a1d533448c548d4c3896ff))
+
 ## [1.2.2](https://github.com/satisium/satisium-core/compare/v1.2.1...v1.2.2) (2026-11-30)
 
 
