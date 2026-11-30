@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.2](https://github.com/satisium/satisium-core/compare/v1.2.1...v1.2.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* **infra:** default Gear 1 static export, auto-run prebuild headers, and noindex pages.dev ([#14](https://github.com/satisium/satisium-core/issues/14)) ([c15f3f5](https://github.com/satisium/satisium-core/commit/c15f3f52a328c86045878a42e801dc4a3018fadb))
+
 ## [1.2.1](https://github.com/satisium/satisium-core/compare/v1.2.0...v1.2.1) (2026-11-29)
 
 
