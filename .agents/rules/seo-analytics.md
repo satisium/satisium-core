@@ -20,7 +20,7 @@ description: "Apply whenever configuring metadata, OpenGraph images, SEO, analyt
 - **Transport Split by Gear:**
   - **Gear 1 (Static `Cloudflare Pages`):** Send PostHog directly to `https://us.i.posthog.com` (`NEXT_PUBLIC_POSTHOG_HOST` default) to preserve Worker quotas.
   - **Gear 2 (Dynamic `Cloudflare Workers`):** Proxy PostHog via `/ingest/...` rewrites (`NEXT_PUBLIC_POSTHOG_HOST="/ingest"`).
-- **Host-Agnostic Preview Suppression:** Suppress production analytics on non-production environments using `NEXT_PUBLIC_APP_ENV`, `CF_PAGES_BRANCH` / `NEXT_PUBLIC_CF_PAGES_BRANCH`, and `VERCEL_ENV` / `NEXT_PUBLIC_VERCEL_ENV`.
+- **Host-Agnostic Preview Suppression:** Suppress production analytics on non-production environments using `NEXT_PUBLIC_APP_ENV` and `CF_PAGES_BRANCH` / `NEXT_PUBLIC_CF_PAGES_BRANCH` (injected by `deploy-pages.yml`).
 - Initialize PostHog with:
   - `api_host`: configurable via `NEXT_PUBLIC_POSTHOG_HOST` (defaults to `"https://us.i.posthog.com"`)
   - `cross_subdomain_cookie: true`
