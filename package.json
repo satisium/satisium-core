@@ -9,6 +9,7 @@
   },
   "scripts": {
     "dev": "next dev --turbopack",
+    "prebuild": "node scripts/gen-headers.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
