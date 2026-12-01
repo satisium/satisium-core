@@ -43,3 +43,10 @@
 
 - Never run `git commit`, `git push`, `git tag`, or release commands autonomously.
 - Leave working-tree changes unstaged/uncommitted for human review unless explicitly instructed otherwise.
+
+## 6. Git & Release Protocol
+
+- **Branches:** `<type>/<kebab-case-slug>` (`feat/`, `fix/`, `chore/`, `docs/`, `refactor/`). Never commit or push directly to `main`.
+- **PR Titles:** Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `!:`), validated by CI.
+- **Merges:** Squash-only merges (`PR_TITLE`, blank commit body) with automatic branch deletion, using the org-wide PR template inherited from `satisium/.github`.
+- **Releases:** Atomic build-injected SemVer via `satisium/.github` `deploy-pages.yml@v1` (`NEXT_PUBLIC_APP_VERSION` injected before `pnpm build`; GitHub Release sealed only after Cloudflare Direct Upload succeeds).
