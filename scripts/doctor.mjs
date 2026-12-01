@@ -167,6 +167,85 @@ function runInvariants() {
     }
   }
 
+  // 7. Zero legacy verification / Vercel references in src/, .github/, .env.example, package.json
+  const forbiddenTargets = [
+    ...walk(path.join(root, "src"), () => true),
+    ...walk(path.join(root, ".github"), () => true),
+    ".env.example",
+    "package.json",
+  ];
+  for (const rel of forbiddenTargets) {
+    const absPath = path.join(root, rel);
+    if (!fs.existsSync(absPath)) continue;
+    const content = fs.readFileSync(absPath, "utf8");
+    if (content.includes("NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION")) {
+      failures.push(
+        `Legacy verification violation: NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION found in ${rel}.`,
+      );
+    }
+    if (/vercel/i.test(content)) {
+      failures.push(`Forbidden platform reference: "vercel" found in ${rel}.`);
+    }
+  }
+
+  // 8. Dynamic SEO routes (sitemap.ts & robots.ts) must use siteConfig.url with zero hardcoded https://
+  for (const seoRel of ["src/app/sitemap.ts", "src/app/robots.ts"]) {
+    const seoAbs = path.join(root, seoRel);
+    if (!fs.existsSync(seoAbs)) {
+      failures.push(`Missing required SEO route: "${seoRel}".`);
+      continue;
+    }
+    const seoContent = fs.readFileSync(seoAbs, "utf8");
+    if (!seoContent.includes("siteConfig.url")) {
+      failures.push(
+        `SEO invariant failed: ${seoRel} must reference siteConfig.url.`,
+      );
+    }
+    if (/https:\/\//.test(seoContent)) {
+      failures.push(
+        `SEO invariant failed: ${seoRel} must not hardcode literal https:// URLs.`,
+      );
+    }
+  }
+
+  // 9. Cloudflare Pages _headers CSP & preview noindex enforcement
+  const headersPath = path.join(root, "public/_headers");
+  if (fs.existsSync(headersPath)) {
+    const headersContent = fs.readFileSync(headersPath, "utf8");
+    if (
+      !/https:\/\/:project\.pages\.dev\/\*\r?\n\s+X-Robots-Tag:\s*noindex\b/.test(
+        headersContent,
+      )
+    ) {
+      failures.push(
+        'Headers invariant failed: public/_headers must declare "https://:project.pages.dev/*" with "X-Robots-Tag: noindex".',
+      );
+    }
+    const requiredTelemetryDomains = [
+      "www.googletagmanager.com",
+      "www.google-analytics.com",
+      "region1.google-analytics.com",
+      "*.google-analytics.com",
+      "*.analytics.google.com",
+      "us.i.posthog.com",
+      "us-assets.i.posthog.com",
+    ];
+    for (const domain of requiredTelemetryDomains) {
+      if (!headersContent.includes(domain)) {
+        failures.push(
+          `Headers CSP invariant failed: public/_headers missing required telemetry domain "${domain}".`,
+        );
+      }
+    }
+    for (const banned of ["'unsafe-eval'", "cdn.jsdelivr.net"]) {
+      if (headersContent.includes(banned)) {
+        failures.push(
+          `Headers CSP invariant failed: public/_headers contains banned pattern "${banned}".`,
+        );
+      }
+    }
+  }
+
   if (failures.length > 0) {
     for (const f of failures) console.error(`  ✗ ${f}`);
     return false;
@@ -180,6 +259,15 @@ function runInvariants() {
   );
   console.log(
     "  ✓ Required infra artifacts (.agents/rules/infra.md, public/_headers)",
+  );
+  console.log(
+    "  ✓ Clean env/platform surface (zero site-verification or vercel refs)",
+  );
+  console.log(
+    "  ✓ Dynamic SEO routes (sitemap.ts & robots.ts use siteConfig.url)",
+  );
+  console.log(
+    "  ✓ Security headers & CSP (GA4 + PostHog domains, pages.dev noindex, zero unsafe-eval)",
   );
   return true;
 }

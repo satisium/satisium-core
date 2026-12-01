@@ -30,7 +30,6 @@ const clientSchema = z.object({
   NEXT_PUBLIC_GA_MEASUREMENT_ID: optionalString,
   NEXT_PUBLIC_APP_ENV: optionalString,
   NEXT_PUBLIC_CF_PAGES_BRANCH: optionalString,
-  NEXT_PUBLIC_VERCEL_ENV: optionalString,
   NEXT_PUBLIC_SPONSOR_ENABLED: z
     .preprocess(emptyToUndefined, z.enum(["true", "false"]).optional())
     .transform((val) => val === "true"),
@@ -52,7 +51,6 @@ const clientRaw = {
   NEXT_PUBLIC_GA_MEASUREMENT_ID: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID,
   NEXT_PUBLIC_APP_ENV: process.env.NEXT_PUBLIC_APP_ENV,
   NEXT_PUBLIC_CF_PAGES_BRANCH: process.env.NEXT_PUBLIC_CF_PAGES_BRANCH,
-  NEXT_PUBLIC_VERCEL_ENV: process.env.NEXT_PUBLIC_VERCEL_ENV,
   NEXT_PUBLIC_SPONSOR_ENABLED: process.env.NEXT_PUBLIC_SPONSOR_ENABLED,
 };
 

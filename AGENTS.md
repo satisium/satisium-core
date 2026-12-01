@@ -50,3 +50,9 @@
 - **PR Titles:** Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `!:`), validated by CI.
 - **Merges:** Squash-only merges (`PR_TITLE`, blank commit body) with automatic branch deletion, using the org-wide PR template inherited from `satisium/.github`.
 - **Releases:** Atomic build-injected SemVer via `satisium/.github` `deploy-pages.yml@v1` (`NEXT_PUBLIC_APP_VERSION` injected before `pnpm build`; GitHub Release sealed only after Cloudflare Direct Upload succeeds).
+
+## Telemetry & SEO Standards
+
+- **Strict Env Gate:** `isAnalyticsEnabled()` in `src/lib/analytics.ts` enables GA4 and PostHog only when `NODE_ENV === "production"` and (`NEXT_PUBLIC_CF_PAGES_BRANCH === "main"` or `NEXT_PUBLIC_APP_ENV === "production"`), suppressing telemetry on `localhost` and `*.pages.dev` previews.
+- **Consent & Unified Events:** `src/lib/consent.tsx` persists consent (`pending` / `accepted` / `declined`) with cross-tab `storage` sync. `trackEvent()` dispatches to both GA4 and PostHog only when `isAnalyticsEnabled() && hasConsent()`, enriched with `app_name` and `app_version`.
+- **SEO & CSP Invariants:** `src/app/sitemap.ts` and `src/app/robots.ts` derive origins from `siteConfig.url`, root Cloudflare DNS TXT handles Google verification, and `scripts/doctor.mjs` enforces `public/_headers` CSP and `*.pages.dev` `noindex` in CI.

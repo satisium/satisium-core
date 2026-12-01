@@ -5,6 +5,7 @@
  * never by patching a raw string inside next.config.ts.
  */
 export function buildCsp({
+  isProd = process.env.NODE_ENV === "production",
   extraConnect = [],
   extraScript = [],
   extraFrame = [],
@@ -12,12 +13,11 @@ export function buildCsp({
   const errorTracking = Boolean(
     process.env.SENTRY_DSN || process.env.NEXT_PUBLIC_SENTRY_DSN,
   );
-  const isDev = process.env.NODE_ENV !== "production";
 
   const script = [
     "'self'",
     "'unsafe-inline'",
-    ...(isDev ? ["'unsafe-eval'"] : []),
+    ...(isProd ? [] : ["'unsafe-eval'"]),
     "https://www.googletagmanager.com",
     "https://us-assets.i.posthog.com",
     ...extraScript,
