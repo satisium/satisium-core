@@ -1,3 +1,6 @@
 allowBuilds:
   core-js: true
   lefthook: true
+
+overrides:
+  cross-spawn: ">=7.1.0"
