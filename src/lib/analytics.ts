@@ -1,4 +1,6 @@
 import posthog from "posthog-js";
+import { siteConfig } from "@/config/site";
+import { hasConsent } from "@/lib/consent-utils";
 
 declare global {
   interface Window {
@@ -9,15 +11,13 @@ declare global {
 
 export function isAnalyticsEnabled(
   nodeEnv: string | undefined = process.env.NODE_ENV,
-  vercelEnv: string | undefined = process.env.NEXT_PUBLIC_VERCEL_ENV,
   appEnv: string | undefined = process.env.NEXT_PUBLIC_APP_ENV,
   cfPagesBranch: string | undefined = process.env.NEXT_PUBLIC_CF_PAGES_BRANCH,
 ): boolean {
   if (nodeEnv !== "production") return false;
-  if (appEnv && appEnv !== "production") return false;
   if (cfPagesBranch && cfPagesBranch !== "main") return false;
-  if (vercelEnv && vercelEnv !== "production") return false;
-  return true;
+  if (appEnv && appEnv !== "production") return false;
+  return cfPagesBranch === "main" || appEnv === "production";
 }
 
 export function initGa4(
@@ -79,6 +79,33 @@ export function track(
 
   if (options?.ga === true) {
     window.gtag?.("event", event, properties ?? {});
+  }
+}
+
+export async function trackEvent(
+  eventName: string,
+  properties?: Record<string, unknown>,
+): Promise<void> {
+  if (typeof window === "undefined" || !isAnalyticsEnabled() || !hasConsent()) {
+    return;
+  }
+
+  const enrichedProperties = {
+    ...properties,
+    app_name: siteConfig.appId,
+    app_version: process.env.NEXT_PUBLIC_APP_VERSION,
+  };
+
+  if (
+    posthog.__loaded ||
+    process.env.NEXT_PUBLIC_POSTHOG_KEY ||
+    process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN
+  ) {
+    posthog.capture(eventName, enrichedProperties);
+  }
+
+  if (typeof window.gtag === "function") {
+    window.gtag("event", eventName, enrichedProperties);
   }
 }
 
