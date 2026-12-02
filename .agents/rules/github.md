@@ -25,5 +25,5 @@ description: "Apply whenever creating branches, PR descriptions, changelogs, rel
 
 ## Agent Git Boundary
 
-- Never run `git commit`, `git push`, `git tag`, or release commands autonomously.
-- Draft PR descriptions, commit messages, and changelog entries as text for the user to review and execute.
+- Never run `git commit`, `git push`, `git tag`, `gh pr create`, `gh pr merge`, or release commands unprompted; draft commands/text for review by default.
+- Execute those commands only when explicitly instructed in the current prompt (following `git.md` branch, Conventional Commit, and Post-Merge Sync rules).
