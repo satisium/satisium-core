@@ -15,4 +15,5 @@ All repositories in the `satisium` GitHub organization follow strict **Trunk-Bas
    - `docs/<short-slug>` — documentation only
    - `refactor/<short-slug>` — internal restructuring with no behavior change
 4. **Conventional Commits & PR Titles:** Every commit message and PR title MUST follow Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `ci:`, `test:`), because all repos use **Squash and Merge** and `release-please` derives SemVer bumps and changelogs from PR titles.
-5. **Never Bypass Guardrails or Merge Autonomously:** Never pass `--no-verify`, `--force`, or `ALLOW_MAIN_PUSH=1`. Never merge a PR autonomously (even when CI is green)—merging to `main` is strictly a human action.
+5. **Never Bypass Guardrails or Merge Unprompted:** Never pass `--no-verify`, `--force`, `-D`, or `ALLOW_MAIN_PUSH=1`. Never merge a PR unprompted—only run `gh pr merge --squash --delete-branch` when explicitly instructed in the current prompt and CI checks are green.
+6. **Post-Merge Sync:** After an instructed merge or when the user confirms _"I merged the PR"_, verify `git status --porcelain` is clean, switch to `main`/`master`, run `git pull --ff-only`, and delete the merged local branch with `git branch -d <branch>` (stop and report if dirty).
