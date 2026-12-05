@@ -1,4 +1,5 @@
-import { dirname } from "node:path";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
@@ -6,6 +7,10 @@ import nextTs from "eslint-config-next/typescript";
 import jsxA11y from "eslint-plugin-jsx-a11y";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
+const pkg = JSON.parse(readFileSync(join(__dirname, "package.json"), "utf8"));
+const reactVersion =
+  String(pkg.dependencies?.react ?? "19.2.8").replace(/^[^\d]*/, "") ||
+  "19.2.8";
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -14,7 +19,7 @@ const eslintConfig = defineConfig([
     files: ["**/*.{ts,tsx,js,jsx,mjs}"],
     settings: {
       react: {
-        version: "19.2.8",
+        version: reactVersion,
       },
     },
     rules: {
@@ -142,7 +147,5 @@ const eslintConfig = defineConfig([
   },
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
 ]);
-
-void __dirname;
 
 export default eslintConfig;
