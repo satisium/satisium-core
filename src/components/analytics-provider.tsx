@@ -11,8 +11,7 @@ import { env } from "@/lib/env";
 
 export function CSPostHogProvider({ children }: { children: React.ReactNode }) {
   const { status } = useConsent();
-  const posthogKey =
-    env.NEXT_PUBLIC_POSTHOG_KEY ?? env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
+  const posthogKey = env.NEXT_PUBLIC_POSTHOG_KEY;
   const gaId = env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
   useEffect(() => {

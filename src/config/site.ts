@@ -1,26 +1,60 @@
 import { env } from "@/lib/env";
 
-export type AppStage = "alpha" | "beta" | "v1";
-export type EcosystemPillar = "design" | "labs";
+export type EcosystemPillar = "design" | "market" | "labs";
 export type ProductCluster =
-  | "infrastructure"
-  | "brain-economy"
-  | "management"
-  | "visual-primitives"
-  | "polish"
-  | "layout"
-  | "build"
-  | "ship"
-  | "engagement"
-  | "collaboration"
-  | "moonshots";
-export type ProductType = "library" | "saas" | "studio" | "cli" | "devtool";
+  | "foundations"
+  | "components"
+  | "motion"
+  | "media"
+  | "tooling"
+  | "marketplace"
+  | "talent"
+  | "labs";
+export type ProductType =
+  "studio" | "library" | "devtool" | "cli" | "marketplace" | "saas";
+export type AppStage = "alpha" | "beta" | "v1";
+export type AppSurface = "web" | "docs" | "cli";
+
+export interface SiteConfig {
+  readonly ecosystem: "satisium";
+  readonly pillar: EcosystemPillar;
+  readonly cluster: ProductCluster;
+  readonly productType: ProductType;
+  readonly appId: string;
+  readonly appName: string;
+  readonly name: string;
+  readonly shortName: string;
+  readonly stage: AppStage;
+  readonly surface: AppSurface;
+  readonly version: string;
+  readonly domain: string;
+  readonly url: string;
+  readonly titleTemplate: string;
+  readonly defaultTitle: string;
+  readonly tagline: string;
+  readonly description: string;
+  readonly attribution: string;
+  readonly brandAccent: string;
+  readonly social: {
+    readonly x: string;
+    readonly twitterHandle: string;
+    readonly github: string;
+    readonly discord: string;
+    readonly instagram: string;
+  };
+  readonly legal: {
+    readonly company: string;
+    readonly jurisdiction: string;
+    readonly updated: string;
+    readonly contactEmail: string;
+  };
+}
 
 export const siteConfig = {
-  ecosystem: "satisium" as const,
-  pillar: "design" as EcosystemPillar,
-  cluster: "build" as ProductCluster,
-  productType: "devtool" as ProductType,
+  ecosystem: "satisium",
+  pillar: "design",
+  cluster: "tooling",
+  productType: "devtool",
   appId: "template",
   appName: "Satisium App",
   name: "Satisium App",
@@ -39,14 +73,15 @@ export const siteConfig = {
     (process.env.NODE_ENV === "development"
       ? "http://localhost:3000"
       : "https://app.satisium.com"),
-  stage: "alpha" as AppStage,
-  surface: "web" as const,
+  stage: "alpha",
+  surface: "web",
   version: process.env.NEXT_PUBLIC_APP_VERSION ?? "0.1.0",
   social: {
-    x: "https://x.com/iamsatish4564",
+    x: "https://x.com/satisium",
     twitterHandle: "@iamsatish4564",
     github: "https://github.com/satisium",
-    discord: "https://discord.gg/satisium",
+    discord: "https://discord.gg/Jp3mJnqMT",
+    instagram: "https://www.instagram.com/satisium/",
   },
   legal: {
     company: "Satisium",
@@ -54,4 +89,4 @@ export const siteConfig = {
     updated: "2026-01-01",
     contactEmail: "satisiumhq@gmail.com",
   },
-} as const;
+} as const satisfies SiteConfig;

@@ -1,12 +1,81 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
-  captureError,
-  isAnalyticsEnabled,
-  track,
-  trackEvent,
-} from "@/lib/analytics";
+  type AppStage,
+  type AppSurface,
+  type EcosystemPillar,
+  type ProductCluster,
+  type ProductType,
+  type SiteConfig,
+  siteConfig,
+} from "@/config/site";
+import { CONSENT_KEY } from "@/lib/consent";
+
+const { captureMock, captureExceptionMock } = vi.hoisted(() => ({
+  captureMock: vi.fn(),
+  captureExceptionMock: vi.fn(),
+}));
+
+vi.mock("posthog-js", () => ({
+  default: {
+    __loaded: true,
+    capture: captureMock,
+    captureException: captureExceptionMock,
+  },
+}));
+
+import { captureError, isAnalyticsEnabled, trackEvent } from "@/lib/analytics";
+
+function stubBrowser(consentValue: string | null, gtagMock = vi.fn()) {
+  const storage = new Map<string, string>();
+  if (consentValue !== null) {
+    storage.set(CONSENT_KEY, consentValue);
+  }
+  vi.stubGlobal("window", { gtag: gtagMock });
+  vi.stubGlobal("localStorage", {
+    getItem: (key: string) => storage.get(key) ?? null,
+    setItem: (key: string, value: string) => {
+      storage.set(key, value);
+    },
+    removeItem: (key: string) => {
+      storage.delete(key);
+    },
+  });
+  return { gtagMock };
+}
+
+describe("siteConfig taxonomy contract", () => {
+  it("conforms to the locked Satisium SiteConfig taxonomy and canonical socials", () => {
+    const config: SiteConfig = siteConfig;
+    const pillar: EcosystemPillar = config.pillar;
+    const cluster: ProductCluster = config.cluster;
+    const productType: ProductType = config.productType;
+    const stage: AppStage = config.stage;
+    const surface: AppSurface = config.surface;
+
+    expect(config.ecosystem).toBe("satisium");
+    expect(pillar).toBe("design");
+    expect(cluster).toBe("tooling");
+    expect(productType).toBe("devtool");
+    expect(stage).toBe("alpha");
+    expect(surface).toBe("web");
+    expect(config.social.discord).toBe("https://discord.gg/Jp3mJnqMT");
+    expect(config.social.x).toBe("https://x.com/satisium");
+    expect(config.social.instagram).toBe("https://www.instagram.com/satisium/");
+    expect(config.social.github).toBe("https://github.com/satisium");
+  });
+});
 
 describe("analytics helpers", () => {
+  beforeEach(() => {
+    captureMock.mockReset();
+    captureExceptionMock.mockReset();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
   it("gates analytics strictly to production main/production deployments", () => {
     expect(isAnalyticsEnabled("development", undefined, undefined)).toBe(false);
     expect(isAnalyticsEnabled("production", undefined, undefined)).toBe(false);
@@ -25,9 +94,65 @@ describe("analytics helpers", () => {
     expect(isAnalyticsEnabled("production", "production", "main")).toBe(true);
   });
 
-  it("safely no-ops track, trackEvent, and captureError when analytics is disabled", async () => {
-    expect(() => track("test_event")).not.toThrow();
+  it("safely no-ops trackEvent and captureError when analytics is disabled", async () => {
     await expect(trackEvent("test_event")).resolves.toBeUndefined();
     expect(() => captureError(new Error("test"))).not.toThrow();
+    expect(captureMock).not.toHaveBeenCalled();
+  });
+
+  it("fires zero events when consent is pending or declined in production", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("NEXT_PUBLIC_APP_ENV", "production");
+    vi.stubEnv("NEXT_PUBLIC_CF_PAGES_BRANCH", "main");
+
+    const pending = stubBrowser(null);
+    await trackEvent("cta_clicked", { surface: "hero" });
+    expect(captureMock).not.toHaveBeenCalled();
+    expect(pending.gtagMock).not.toHaveBeenCalled();
+
+    const declined = stubBrowser("declined");
+    await trackEvent("cta_clicked", { surface: "hero" });
+    expect(captureMock).not.toHaveBeenCalled();
+    expect(declined.gtagMock).not.toHaveBeenCalled();
+  });
+
+  it("fires zero events when consented on dev or non-main preview branches", async () => {
+    vi.stubEnv("NODE_ENV", "development");
+    const dev = stubBrowser("accepted");
+    await trackEvent("cta_clicked");
+    expect(captureMock).not.toHaveBeenCalled();
+    expect(dev.gtagMock).not.toHaveBeenCalled();
+
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("NEXT_PUBLIC_APP_ENV", "production");
+    vi.stubEnv("NEXT_PUBLIC_CF_PAGES_BRANCH", "feat/preview");
+    const preview = stubBrowser("accepted");
+    await trackEvent("cta_clicked");
+    expect(captureMock).not.toHaveBeenCalled();
+    expect(preview.gtagMock).not.toHaveBeenCalled();
+  });
+
+  it("emits accurate app_id, app_name, and app_version when consented in production", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("NEXT_PUBLIC_APP_ENV", "production");
+    vi.stubEnv("NEXT_PUBLIC_CF_PAGES_BRANCH", "main");
+    const { gtagMock } = stubBrowser("accepted");
+
+    await trackEvent("cta_clicked", { source: "header" });
+
+    const expectedPayload = {
+      source: "header",
+      app_id: siteConfig.appId,
+      app_name: siteConfig.appName,
+      app_version: siteConfig.version,
+    };
+    expect(captureMock).toHaveBeenCalledTimes(1);
+    expect(captureMock).toHaveBeenCalledWith("cta_clicked", expectedPayload);
+    expect(gtagMock).toHaveBeenCalledTimes(1);
+    expect(gtagMock).toHaveBeenCalledWith(
+      "event",
+      "cta_clicked",
+      expectedPayload,
+    );
   });
 });
