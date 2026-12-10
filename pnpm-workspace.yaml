@@ -1,6 +1,6 @@
-allowBuilds:
-  core-js: true
-  lefthook: true
+onlyBuiltDependencies:
+  - core-js
+  - lefthook
 
 overrides:
   cross-spawn: ">=7.1.0"
