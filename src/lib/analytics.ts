@@ -1,6 +1,7 @@
 import posthog from "posthog-js";
 import { siteConfig } from "@/config/site";
 import { hasConsent } from "@/lib/consent-utils";
+import { env } from "@/lib/env";
 
 declare global {
   interface Window {
@@ -66,22 +67,6 @@ export function updateGa4Consent(analyticsGranted: boolean): void {
   });
 }
 
-export function track(
-  event: string,
-  properties?: Record<string, string | number | boolean | null | undefined>,
-  options?: { ga?: boolean },
-): void {
-  if (typeof window === "undefined" || !isAnalyticsEnabled()) return;
-
-  if (posthog.__loaded) {
-    posthog.capture(event, properties);
-  }
-
-  if (options?.ga === true) {
-    window.gtag?.("event", event, properties ?? {});
-  }
-}
-
 export async function trackEvent(
   eventName: string,
   properties?: Record<string, unknown>,
@@ -92,15 +77,12 @@ export async function trackEvent(
 
   const enrichedProperties = {
     ...properties,
-    app_name: siteConfig.appId,
-    app_version: process.env.NEXT_PUBLIC_APP_VERSION,
+    app_id: siteConfig.appId,
+    app_name: siteConfig.appName,
+    app_version: siteConfig.version,
   };
 
-  if (
-    posthog.__loaded ||
-    process.env.NEXT_PUBLIC_POSTHOG_KEY ||
-    process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN
-  ) {
+  if (posthog.__loaded || env.NEXT_PUBLIC_POSTHOG_KEY) {
     posthog.capture(eventName, enrichedProperties);
   }
 

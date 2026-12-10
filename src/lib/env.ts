@@ -14,7 +14,6 @@ const clientSchema = z.object({
   NEXT_PUBLIC_APP_URL: optionalUrl,
   NEXT_PUBLIC_SITE_URL: optionalUrl,
   NEXT_PUBLIC_POSTHOG_KEY: optionalString,
-  NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: optionalString,
   NEXT_PUBLIC_POSTHOG_HOST: z
     .preprocess(
       emptyToUndefined,
@@ -45,8 +44,6 @@ const clientRaw = {
   NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
   NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
   NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY,
-  NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN:
-    process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN,
   NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST,
   NEXT_PUBLIC_GA_MEASUREMENT_ID: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID,
   NEXT_PUBLIC_APP_ENV: process.env.NEXT_PUBLIC_APP_ENV,
@@ -87,7 +84,5 @@ export const env = {
 };
 
 export const features = {
-  posthog: Boolean(
-    env.NEXT_PUBLIC_POSTHOG_KEY ?? env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN,
-  ),
+  posthog: Boolean(env.NEXT_PUBLIC_POSTHOG_KEY),
 } as const;
