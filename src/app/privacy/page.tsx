@@ -14,18 +14,17 @@ export default function PrivacyPage() {
       <header className="space-y-2 border-b border-border pb-6">
         <Link
           href="/"
-          className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+          data-type-role="caption"
+          className="text-muted-foreground transition-colors hover:text-foreground"
         >
           ← Back to {siteConfig.name}
         </Link>
-        <h1 className="font-heading text-3xl font-semibold tracking-tight">
-          Privacy Policy
-        </h1>
+        <h1>Privacy Policy</h1>
       </header>
 
-      <article className="mt-8 space-y-6 text-sm leading-relaxed text-muted-foreground">
+      <article className="mt-8 space-y-6 text-muted-foreground">
         <section className="space-y-2">
-          <h2 className="font-heading text-base font-medium text-foreground">
+          <h2 data-type-role="title-sm" className="text-foreground">
             1. Overview
           </h2>
           <p>
@@ -36,7 +35,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-heading text-base font-medium text-foreground">
+          <h2 data-type-role="title-sm" className="text-foreground">
             2. Analytics &amp; Tracking
           </h2>
           <p>
@@ -61,7 +60,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-heading text-base font-medium text-foreground">
+          <h2 data-type-role="title-sm" className="text-foreground">
             3. Contact &amp; Rights
           </h2>
           <p>

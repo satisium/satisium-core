@@ -14,27 +14,28 @@ export default function CookiesPage() {
       <header className="space-y-2 border-b border-border pb-6">
         <Link
           href="/"
-          className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+          data-type-role="caption"
+          className="text-muted-foreground transition-colors hover:text-foreground"
         >
           ← Back to {siteConfig.name}
         </Link>
-        <h1 className="font-heading text-3xl font-semibold tracking-tight">
-          Cookie Policy
-        </h1>
+        <h1>Cookie Policy</h1>
       </header>
 
-      <article className="mt-8 space-y-6 text-sm leading-relaxed text-muted-foreground">
+      <article className="mt-8 space-y-6 text-muted-foreground">
         <section className="space-y-2">
-          <h2 className="font-heading text-base font-medium text-foreground">
+          <h2 data-type-role="title-sm" className="text-foreground">
             1. Strictly Necessary &amp; Preference Storage
           </h2>
           <ul className="list-disc space-y-1 pl-5">
             <li>
-              <code className="font-mono text-xs text-foreground">theme</code>:
-              Stores your preferred color mode (light, dark, or system).
+              <code data-type-role="mono-sm" className="text-foreground">
+                theme
+              </code>
+              : Stores your preferred color mode (light, dark, or system).
             </li>
             <li>
-              <code className="font-mono text-xs text-foreground">
+              <code data-type-role="mono-sm" className="text-foreground">
                 satisium_consent_v1
               </code>
               : Stores your analytics and cookie consent choice.
@@ -43,7 +44,7 @@ export default function CookiesPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-heading text-base font-medium text-foreground">
+          <h2 data-type-role="title-sm" className="text-foreground">
             2. Analytics &amp; Performance (Consent-Gated)
           </h2>
           <p>

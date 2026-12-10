@@ -1,0 +1,48 @@
+{
+  "contractVersion": 1,
+  "ignorePaths": [
+    "**/emails/**",
+    "**/opengraph-image.*",
+    "**/*.test.*",
+    "design-system/**",
+    "styles/type/type.generated.*",
+    "src/styles/type/type.generated.*",
+    "styles/typeset.css",
+    "src/styles/typeset.css"
+  ],
+  "quarantine": [
+    ".typeset"
+  ],
+  "scopes": {
+    "app": {
+      "exclusiveRoles": [
+        "kpi"
+      ],
+      "paths": [
+        "src/app/**",
+        "src/components/**"
+      ]
+    },
+    "landing": {
+      "exclusiveRoles": [
+        "heroDisplay"
+      ],
+      "paths": [
+        "src/app/(marketing)/**",
+        "src/components/landing/**"
+      ]
+    }
+  },
+  "sharedRoles": [
+    "title-sm",
+    "body-sm",
+    "body-xs",
+    "mono-sm",
+    "label",
+    "caption",
+    "eyebrow"
+  ],
+  "socket": "type",
+  "specVersion": "1.9",
+  "tailwindV4Enabled": true
+}

@@ -8,6 +8,7 @@
   ],
   "project": ["src/**/*.{ts,tsx}", "scripts/**/*.mjs"],
   "ignore": [
+    "src/styles/**",
     "src/components/ui/**",
     "src/components/icons.tsx",
     "src/lib/hotkeys.ts",

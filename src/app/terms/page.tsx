@@ -14,18 +14,17 @@ export default function TermsPage() {
       <header className="space-y-2 border-b border-border pb-6">
         <Link
           href="/"
-          className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+          data-type-role="caption"
+          className="text-muted-foreground transition-colors hover:text-foreground"
         >
           ← Back to {siteConfig.name}
         </Link>
-        <h1 className="font-heading text-3xl font-semibold tracking-tight">
-          Terms of Service
-        </h1>
+        <h1>Terms of Service</h1>
       </header>
 
-      <article className="mt-8 space-y-6 text-sm leading-relaxed text-muted-foreground">
+      <article className="mt-8 space-y-6 text-muted-foreground">
         <section className="space-y-2">
-          <h2 className="font-heading text-base font-medium text-foreground">
+          <h2 data-type-role="title-sm" className="text-foreground">
             1. Acceptance of Terms
           </h2>
           <p>
@@ -36,7 +35,7 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-heading text-base font-medium text-foreground">
+          <h2 data-type-role="title-sm" className="text-foreground">
             2. License &amp; Intellectual Property
           </h2>
           <p>
@@ -46,7 +45,7 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-heading text-base font-medium text-foreground">
+          <h2 data-type-role="title-sm" className="text-foreground">
             3. Disclaimer of Warranties
           </h2>
           <p>
@@ -58,7 +57,7 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-heading text-base font-medium text-foreground">
+          <h2 data-type-role="title-sm" className="text-foreground">
             4. Governing Law
           </h2>
           <p>

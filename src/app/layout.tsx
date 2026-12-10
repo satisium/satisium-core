@@ -1,12 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import {
-  Caveat,
+  Antonio,
   IBM_Plex_Mono,
   Inter,
-  Newsreader,
   Plus_Jakarta_Sans,
 } from "next/font/google";
-import localFont from "next/font/local";
 import { Suspense } from "react";
 import { SkipLink } from "@/components/layout/skip-link";
 import PostHogPageView from "@/components/posthog-pageview";
@@ -15,11 +13,10 @@ import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
-const fontBrand = localFont({
-  src: "../../public/nulshock.bold.otf",
-  variable: "--font-brand",
+const fontDisplay = Antonio({
+  subsets: ["latin"],
+  variable: "--font-display",
   display: "swap",
-  weight: "700",
 });
 
 const fontHeading = Plus_Jakarta_Sans({
@@ -38,18 +35,6 @@ const fontCode = IBM_Plex_Mono({
   weight: ["400", "500", "600"],
   subsets: ["latin"],
   variable: "--font-code",
-  display: "swap",
-});
-
-const fontCaveat = Caveat({
-  subsets: ["latin"],
-  variable: "--font-caveat",
-  display: "swap",
-});
-
-const fontEditorial = Newsreader({
-  subsets: ["latin"],
-  variable: "--font-editorial",
   display: "swap",
 });
 
@@ -109,12 +94,10 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       className={cn(
-        fontBrand.variable,
+        fontDisplay.variable,
         fontHeading.variable,
         fontBody.variable,
         fontCode.variable,
-        fontCaveat.variable,
-        fontEditorial.variable,
       )}
     >
       <head>
@@ -155,7 +138,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-background font-body text-foreground antialiased">
+      <body className="min-h-screen bg-background text-foreground antialiased">
         <SkipLink />
         <RootProviders>
           <Suspense fallback={null}>

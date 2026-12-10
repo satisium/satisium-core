@@ -1,0 +1,40 @@
+{
+  "allowBlackWhiteScrims": false,
+  "contractVersion": 1,
+  "ignorePaths": [
+    "**/emails/**",
+    "**/opengraph-image.*",
+    "**/api/og/**",
+    "**/*.test.*",
+    "design-system/**",
+    "styles/color/color.generated.*",
+    "src/styles/color/color.generated.*",
+    "styles/surface.css",
+    "src/styles/surface.css"
+  ],
+  "invertEnabled": true,
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "scopes": {
+    "app": {
+      "exclusiveTokens": [],
+      "paths": [
+        "src/app/**",
+        "src/components/**"
+      ]
+    },
+    "landing": {
+      "exclusiveTokens": [],
+      "paths": [
+        "src/app/(marketing)/**",
+        "src/components/landing/**"
+      ]
+    }
+  },
+  "socket": "color",
+  "specVersion": "1.6",
+  "standard": "shadcn",
+  "tailwindV4Enabled": true
+}

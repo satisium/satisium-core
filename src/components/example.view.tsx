@@ -36,7 +36,7 @@ export function ExampleView({
           <Badge variant="outline" className="mb-2 uppercase">
             Zone 4 Reference
           </Badge>
-          <CardTitle className="font-heading text-base font-medium">
+          <CardTitle data-type-role="title-sm">
             {readout ? readout.label : "Precision Socket"}
           </CardTitle>
           <CardDescription>
@@ -56,15 +56,19 @@ export function ExampleView({
 
       <CardContent>
         {status === "loading" && (
-          <p className="text-sm text-muted-foreground">Computing readout…</p>
+          <p data-type-role="body-sm" className="text-muted-foreground">
+            Computing readout…
+          </p>
         )}
 
         {status === "empty" && (
-          <p className="text-sm text-muted-foreground">No sample loaded.</p>
+          <p data-type-role="body-sm" className="text-muted-foreground">
+            No sample loaded.
+          </p>
         )}
 
         {status === "error" && (
-          <p role="alert" className="text-sm text-destructive">
+          <p role="alert" data-type-role="body-sm" className="text-destructive">
             {errorMessage ?? "Unexpected error."}
           </p>
         )}
@@ -72,11 +76,12 @@ export function ExampleView({
         {status === "active" && readout && (
           <div className="space-y-4">
             <div className="flex items-baseline justify-between">
-              <span className="font-heading text-2xl font-semibold tracking-tight tabular-nums">
-                {readout.formatted}
-              </span>
+              <span data-type-role="kpi">{readout.formatted}</span>
               {expanded && (
-                <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                <span
+                  data-type-role="mono-sm"
+                  className="text-muted-foreground tabular-nums"
+                >
                   ratio {(readout.ratio * 100).toFixed(1)}%
                 </span>
               )}
@@ -84,7 +89,7 @@ export function ExampleView({
 
             <div className="h-1.5 w-full overflow-hidden rounded-full border border-border bg-muted">
               <div
-                className="h-full bg-primary transition-all duration-200"
+                className="h-full bg-primary motion-micro"
                 style={{ width: `${Math.round(readout.ratio * 100)}%` }}
               />
             </div>

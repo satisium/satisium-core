@@ -1,0 +1,274 @@
+/* ============================================================================
+ * MOTION CONTRACT MANIFEST (Motion Engine v1.6 — Do Not Edit)
+ * Layers:    @layer motion.base, motion.safety (Pure W3C CSS — zero host coupling)
+ * Preset:    custom (exitRatio: 0.72 | reduced: 120ms | tailwindV4: true)
+ * CSS Utils: motion-instant, motion-micro, motion-press (composable), motion-spring-snappy, motion-spring-smooth, motion-spring-drawer, motion-spring-gentle, motion-spring-tactile
+ * JS Module: styles/motion/motion.generated.ts (motionSprings, motionTransitions, motionPresets, staggerDelay)
+ * Adapters:  data-motion-adapter="surface | overlay" (radix, base-ui, popover)
+ * Scopes:    data-motion-scope="app | landing"
+ * Exclusive: landing: data-motion-hero, motionLandingPresets
+ * Rules:     Silence is default. Use registered .motion-* utilities or motionPresets.
+ *            NEVER write transition-all, layout animations, raw duration-* or ease-*, or 0ms resets.
+ * ============================================================================ */
+
+@layer motion.base, motion.safety;
+
+@layer motion.base {
+  /* 1. Invariant Base Tokens, Pre-Computed Perceptual Exits & Fallback Curves */
+  :root {
+    --motion-reduced-duration: 120ms;
+    --motion-curve-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --motion-curve-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --motion-curve-cinematic: cubic-bezier(0.65, 0, 0.076, 1);
+    --motion-curve-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --motion-curve-snap: cubic-bezier(0.2, 1, 0.2, 1);
+
+    --motion-instant-enter: 120ms;
+    --motion-instant-exit: 86ms;
+    --motion-micro-enter: 180ms;
+    --motion-micro-exit: 130ms;
+    --motion-surface-exit: 117ms;
+    --motion-overlay-enter: 236ms;
+    --motion-overlay-exit: 170ms;
+    --motion-drawer-exit: 170ms;
+
+    --motion-distance-sm: 6px;
+    --motion-distance-md: 12px;
+    --motion-distance-drawer: 100%;
+    --motion-scale-surface: 0.96;
+    --motion-press-scale: 0.97;
+
+    --motion-spring-snappy-duration: 163ms;
+    --motion-spring-snappy-ease: cubic-bezier(0.23, 0.019, 0.437, 0.829);
+    --motion-spring-smooth-duration: 219ms;
+    --motion-spring-smooth-ease: cubic-bezier(0.222, 0.023, 0.408, 0.85);
+    --motion-spring-drawer-duration: 223ms;
+    --motion-spring-drawer-ease: cubic-bezier(0.218, 0.028, 0.387, 0.861);
+    --motion-spring-gentle-duration: 236ms;
+    --motion-spring-gentle-ease: cubic-bezier(0.221, 0.023, 0.407, 0.851);
+    --motion-spring-tactile-duration: 153ms;
+    --motion-spring-tactile-ease: cubic-bezier(0.22, 0.026, 0.397, 0.857);
+  }
+
+  /* 2. Complete Scope Emission for Scope-Varying Springs & Pre-Computed Timings */
+  :root,
+  [data-motion-scope="app"] {
+    --motion-hero-distance: initial;
+    --motion-hero-duration: initial;
+  }
+
+  [data-motion-scope="landing"] {
+    --motion-hero-distance: 14px;
+    --motion-hero-duration: 360ms;
+  }
+
+  /* 3. Closed-Form ODE CSS linear() Springs Coupled Strictly With Settled Durations */
+  @supports (transition-timing-function: linear(0, 1)) {
+    :root {
+      --motion-spring-snappy-duration: 498ms;
+      --motion-spring-snappy-ease: linear(0, 0.007 1.2%, 0.028 2.3%, 0.096 4.7%, 0.543 15.2%, 0.644 18%, 0.731 20.7%, 0.803 23.4%, 0.86 26.2%, 0.911 29.3%, 0.947 32.4%, 0.973 35.5%, 0.99 38.7%, 1.003 42.6%, 1.009 46.9%, 1.01 53.1%, 1.002 76.2%, 1);
+      --motion-spring-smooth-duration: 658ms;
+      --motion-spring-smooth-ease: linear(0, 0.004 0.8%, 0.022 2%, 0.09 4.3%, 0.516 14.1%, 0.62 16.8%, 0.71 19.5%, 0.783 22.3%, 0.842 25%, 0.894 28.1%, 0.932 31.3%, 0.959 34.4%, 0.979 37.9%, 0.993 42.2%, 1.001 46.9%, 1.004 55.5%, 1);
+      --motion-spring-drawer-duration: 654ms;
+      --motion-spring-drawer-ease: linear(0, 0.004 0.8%, 0.023 2%, 0.094 4.3%, 0.506 13.7%, 0.611 16.4%, 0.7 19.1%, 0.773 21.9%, 0.84 25%, 0.89 28.1%, 0.927 31.3%, 0.955 34.8%, 0.975 38.3%, 0.989 42.6%, 0.997 47.7%, 1.002 58.2%, 1);
+      --motion-spring-gentle-duration: 706ms;
+      --motion-spring-gentle-ease: linear(0, 0.004 0.8%, 0.022 2%, 0.09 4.3%, 0.514 14.1%, 0.619 16.8%, 0.708 19.5%, 0.782 22.3%, 0.848 25.4%, 0.898 28.5%, 0.934 31.6%, 0.96 34.8%, 0.98 38.3%, 0.994 42.6%, 1.001 47.3%, 1.004 55.9%, 1);
+      --motion-spring-tactile-duration: 466ms;
+      --motion-spring-tactile-ease: linear(0, 0.004 0.8%, 0.023 2%, 0.097 4.3%, 0.518 13.7%, 0.702 18.8%, 0.778 21.5%, 0.846 24.6%, 0.896 27.7%, 0.933 30.9%, 0.959 34%, 0.978 37.5%, 0.991 41.4%, 0.999 46.5%, 1.003 55.9%, 1);
+    }
+  }
+
+  /* 4. Self-Contained Atomic Utilities + Zero-Specificity .motion-press Fallback */
+  :where(.motion-press) {
+    transition-property: scale, opacity, background-color, border-color, color;
+    transition-duration: var(--motion-micro-exit);
+    transition-timing-function: var(--motion-curve-out);
+  }
+
+  .motion-instant {
+    transition-property: color, background-color, border-color, opacity;
+    transition-duration: var(--motion-instant-enter);
+    transition-timing-function: var(--motion-curve-out);
+  }
+
+  .motion-micro {
+    transition-property: color, background-color, border-color, opacity, transform, scale, translate;
+    transition-duration: var(--motion-micro-enter);
+    transition-timing-function: var(--motion-curve-out);
+  }
+
+  .motion-press:active:not(:disabled, [aria-disabled="true"], [data-disabled]) {
+    scale: var(--motion-press-scale);
+  }
+
+  .motion-spring-snappy {
+    transition-property: transform, scale, translate, opacity, clip-path;
+    transition-duration: var(--motion-spring-snappy-duration);
+    transition-timing-function: var(--motion-spring-snappy-ease);
+  }
+
+  .motion-spring-smooth {
+    transition-property: transform, scale, translate, opacity, clip-path;
+    transition-duration: var(--motion-spring-smooth-duration);
+    transition-timing-function: var(--motion-spring-smooth-ease);
+  }
+
+  .motion-spring-drawer {
+    transition-property: transform, scale, translate, opacity;
+    transition-duration: var(--motion-spring-drawer-duration);
+    transition-timing-function: var(--motion-spring-drawer-ease);
+  }
+
+  .motion-spring-gentle {
+    transition-property: transform, scale, translate, opacity, clip-path;
+    transition-duration: var(--motion-spring-gentle-duration);
+    transition-timing-function: var(--motion-spring-gentle-ease);
+  }
+
+  .motion-spring-tactile {
+    transition-property: transform, scale, translate, opacity, clip-path;
+    transition-duration: var(--motion-spring-tactile-duration);
+    transition-timing-function: var(--motion-spring-tactile-ease);
+  }
+
+  /* 5. Opt-In Headless Overlay & Native Popover Adapters */
+  [data-motion-adapter="surface"][data-side="top"] { transform-origin: bottom center; --_motion-y: var(--motion-distance-sm); --_motion-x: 0px; }
+  [data-motion-adapter="surface"][data-side="bottom"] { transform-origin: top center; --_motion-y: calc(var(--motion-distance-sm) * -1); --_motion-x: 0px; }
+  [data-motion-adapter="surface"][data-side="left"] { transform-origin: right center; --_motion-x: var(--motion-distance-sm); --_motion-y: 0px; }
+  [data-motion-adapter="surface"][data-side="right"] { transform-origin: left center; --_motion-x: calc(var(--motion-distance-sm) * -1); --_motion-y: 0px; }
+
+  [data-motion-adapter="surface"][data-state="open"] {
+    animation: motion-surface-in var(--motion-spring-snappy-duration) var(--motion-spring-snappy-ease) both;
+  }
+
+  [data-motion-adapter="surface"][data-state="closed"] {
+    animation: motion-surface-out var(--motion-surface-exit) var(--motion-curve-out) both;
+  }
+
+  [data-motion-adapter="overlay"][data-state="open"] {
+    animation: motion-fade-in var(--motion-overlay-enter) var(--motion-curve-out) both;
+  }
+
+  [data-motion-adapter="overlay"][data-state="closed"] {
+    animation: motion-fade-out var(--motion-overlay-exit) var(--motion-curve-out) both;
+  }
+
+  [data-motion-adapter="surface"][data-open] {
+    transition: opacity var(--motion-spring-snappy-duration) var(--motion-spring-snappy-ease), scale var(--motion-spring-snappy-duration) var(--motion-spring-snappy-ease), translate var(--motion-spring-snappy-duration) var(--motion-spring-snappy-ease);
+  }
+  [data-motion-adapter="surface"][data-starting-style],
+  [data-motion-adapter="surface"][data-ending-style] {
+    opacity: 0;
+    scale: var(--motion-scale-surface);
+    translate: var(--_motion-x, 0px) var(--_motion-y, -6px);
+  }
+  [data-motion-adapter="surface"][data-ending-style] {
+    transition-duration: var(--motion-surface-exit);
+    transition-timing-function: var(--motion-curve-out);
+  }
+
+  [popover][data-motion-adapter="surface"] {
+    opacity: 0;
+    scale: var(--motion-scale-surface);
+    translate: 0 calc(var(--motion-distance-sm) * -1);
+    transition:
+      opacity var(--motion-surface-exit) var(--motion-curve-out),
+      scale var(--motion-surface-exit) var(--motion-curve-out),
+      translate var(--motion-surface-exit) var(--motion-curve-out),
+      display var(--motion-surface-exit) allow-discrete,
+      overlay var(--motion-surface-exit) allow-discrete;
+  }
+
+  [popover][data-motion-adapter="surface"]:popover-open {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+    transition-duration: var(--motion-spring-snappy-duration);
+    transition-timing-function: var(--motion-spring-snappy-ease);
+  }
+
+  @starting-style {
+    [popover][data-motion-adapter="surface"]:popover-open {
+      opacity: 0;
+      scale: var(--motion-scale-surface);
+      translate: 0 calc(var(--motion-distance-sm) * -1);
+    }
+  }
+
+  /* 6. Scope "landing" Exclusive Intent — SSR-Safe CSS-Only Entry */
+  [data-motion-scope="landing"] [data-motion-hero] {
+    animation: motion-hero-in var(--motion-hero-duration) var(--motion-curve-out-expo) both;
+  }
+
+  [data-motion-scope="landing"] [data-motion-scope]:not([data-motion-scope="landing"]) [data-motion-hero] {
+    animation: none;
+  }
+
+  @keyframes motion-surface-in {
+    from { opacity: 0; scale: var(--motion-scale-surface); translate: var(--_motion-x, 0px) var(--_motion-y, -6px); }
+    to { opacity: 1; scale: 1; translate: 0 0; }
+  }
+
+  @keyframes motion-surface-out {
+    from { opacity: 1; scale: 1; translate: 0 0; }
+    to { opacity: 0; scale: var(--motion-scale-surface); translate: var(--_motion-x, 0px) var(--_motion-y, -6px); }
+  }
+
+  @keyframes motion-fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes motion-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+  @keyframes motion-hero-in {
+    from { opacity: 0; translate: 0 var(--motion-hero-distance); }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes motion-reduced-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+/* 7. Event-Safe Vestibular Safety Layer (Zero !important — Exact Reduced-Motion Parity) */
+@layer motion.safety {
+  @media (prefers-reduced-motion: reduce) {
+    :root,
+    [data-motion-scope] {
+      --motion-distance-sm: 0px;
+      --motion-distance-md: 0px;
+      --motion-distance-drawer: 0px;
+      --motion-hero-distance: 0px;
+      --motion-scale-surface: 1;
+      --motion-press-scale: 1;
+
+      --motion-instant-enter: var(--motion-reduced-duration);
+      --motion-instant-exit: var(--motion-reduced-duration);
+      --motion-micro-enter: var(--motion-reduced-duration);
+      --motion-micro-exit: var(--motion-reduced-duration);
+      --motion-surface-exit: var(--motion-reduced-duration);
+      --motion-overlay-enter: var(--motion-reduced-duration);
+      --motion-overlay-exit: var(--motion-reduced-duration);
+      --motion-drawer-exit: var(--motion-reduced-duration);
+      --motion-hero-duration: var(--motion-reduced-duration);
+
+      --motion-spring-snappy-duration: var(--motion-reduced-duration);
+      --motion-spring-smooth-duration: var(--motion-reduced-duration);
+      --motion-spring-drawer-duration: var(--motion-reduced-duration);
+      --motion-spring-gentle-duration: var(--motion-reduced-duration);
+      --motion-spring-tactile-duration: var(--motion-reduced-duration);
+
+      --motion-spring-snappy-ease: ease-out;
+      --motion-spring-smooth-ease: ease-out;
+      --motion-spring-drawer-ease: ease-out;
+      --motion-spring-gentle-ease: ease-out;
+      --motion-spring-tactile-ease: ease-out;
+    }
+
+    [data-motion-scope="landing"] [data-motion-hero] {
+      animation: motion-reduced-fade var(--motion-reduced-duration) ease-out both;
+    }
+
+    [data-motion-scope="landing"] [data-motion-scope]:not([data-motion-scope="landing"]) [data-motion-hero] {
+      animation: none;
+    }
+  }
+}

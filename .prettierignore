@@ -3,3 +3,6 @@ out/
 node_modules/
 pnpm-lock.yaml
 coverage/
+src/styles/
+scripts/check-design-contract.mjs
+.agents/skills/

@@ -16,7 +16,7 @@ export default function HomePage() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <SatisiumLogo size={32} />
-              <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
+              <span data-type-role="eyebrow" className="text-muted-foreground">
                 {siteConfig.ecosystem} / {siteConfig.pillar}
               </span>
             </div>
@@ -24,10 +24,8 @@ export default function HomePage() {
               {siteConfig.stage}
             </Badge>
           </div>
-          <h1 className="font-heading text-3xl font-semibold tracking-tight">
-            {siteConfig.name}
-          </h1>
-          <p className="text-sm leading-relaxed text-muted-foreground">
+          <h1>{siteConfig.name}</h1>
+          <p data-type-role="body-sm" className="text-muted-foreground">
             {siteConfig.tagline} {siteConfig.description}
           </p>
         </header>
@@ -35,7 +33,10 @@ export default function HomePage() {
         <ExampleContainer />
       </div>
 
-      <footer className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground">
+      <footer
+        data-type-role="caption"
+        className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-muted-foreground"
+      >
         <span>{siteConfig.domain}</span>
         <nav aria-label="Legal" className="flex items-center gap-4">
           <Link

@@ -2,7 +2,10 @@ import { siteConfig } from "@/config/site";
 
 export function LegalFooter() {
   return (
-    <footer className="mt-16 border-t border-border pt-8 text-xs text-muted-foreground">
+    <footer
+      data-type-role="caption"
+      className="mt-16 border-t border-border pt-8 text-muted-foreground"
+    >
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <p>
           Last updated:{" "}
