@@ -1,0 +1,429 @@
+/* ============================================================================
+ * COLOR CONTRACT MANIFEST (Color Engine v1.6 — Do Not Edit)
+ * Layers:    @layer color.base, color.safety (Pure W3C CSS — zero host coupling)
+ * Preset:    custom (standard: shadcn | emit: selectors | strategy: class)
+ * Modes:     light (default, light), dark (dark) + invert
+ * Scopes:    data-color-scope="app | landing"
+ * Shared:    background, foreground, card, card-foreground, popover, popover-foreground, primary, primary-foreground, secondary, secondary-foreground (+13 more)
+ * Rules:     Use semantic CSS vars / mapped utilities ONLY. Never write raw
+ *            #hex, rgb(), hsl(), oklch(), default palettes, or dark:* overrides.
+ * ============================================================================ */
+
+@layer color.base, color.safety;
+
+@layer color.base {
+  /* 0. Dead-Variable Elimination — Invariant Tokens Identical Across All (Scope, Mode) Cells */
+  :root {
+    --card-foreground: var(--foreground);
+    --popover-foreground: var(--foreground);
+    --primary: oklch(0.640 0.215 35.9);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary-foreground: var(--foreground);
+    --accent-foreground: var(--foreground);
+    --destructive-foreground: oklch(0.985 0 0);
+    --input: var(--border);
+    --ring: oklch(0.640 0.215 35.9);
+    --brand: oklch(0.640 0.215 35.9);
+    --brand-foreground: oklch(0.985 0 0);
+  }
+
+  /* 1. Tier 1 — Base Scope ("app") + Default Mode ("light") [Specificity: 0,1,0] */
+  :root,
+  [data-color-scope="app"] {
+    color-scheme: light;
+    --background: oklch(0.976 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(0.985 0 0);
+    --popover: oklch(0.985 0 0);
+    --secondary: oklch(0.945 0 0);
+    --muted: oklch(0.952 0 0);
+    --muted-foreground: oklch(0.450 0 0);
+    --accent: oklch(0.935 0 0);
+    --destructive: oklch(0.500 0.195 27.325);
+    --border: oklch(0.895 0 0);
+    --scrim-heavy: oklch(0.145 0 0 / 0.65);
+    --scrim-subtle: oklch(0.145 0 0 / 0.35);
+  }
+
+  /* 2. Tier 2 — Secondary Scope ("landing") + Default Mode ("light") [Specificity: 0,1,0] */
+  [data-color-scope="landing"] {
+    color-scheme: light;
+    --background: oklch(0.976 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(0.985 0 0);
+    --popover: oklch(0.985 0 0);
+    --secondary: oklch(0.945 0 0);
+    --muted: oklch(0.952 0 0);
+    --muted-foreground: oklch(0.450 0 0);
+    --accent: oklch(0.935 0 0);
+    --destructive: oklch(0.500 0.195 27.325);
+    --border: oklch(0.895 0 0);
+    --scrim-heavy: oklch(0.145 0 0 / 0.65);
+    --scrim-subtle: oklch(0.145 0 0 / 0.35);
+  }
+
+  /* 3. Tier 3 — Explicit Runtime Modes on Root / Base Scope ("app")
+   *    Root theme selectors (.M, [data-theme="M"]) emit BEFORE subtree overrides ([data-color-mode="M"])
+   *    so single-level subtree overrides inside an explicit root theme win by CSS source order. */
+  :is(.light, [data-theme="light"]),
+  :is(.light, [data-theme="light"]) [data-color-scope="app"],
+  [data-color-scope="app"]:is(.light, [data-theme="light"]) {
+    color-scheme: light;
+    --background: oklch(0.976 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(0.985 0 0);
+    --popover: oklch(0.985 0 0);
+    --secondary: oklch(0.945 0 0);
+    --muted: oklch(0.952 0 0);
+    --muted-foreground: oklch(0.450 0 0);
+    --accent: oklch(0.935 0 0);
+    --destructive: oklch(0.500 0.195 27.325);
+    --border: oklch(0.895 0 0);
+    --scrim-heavy: oklch(0.145 0 0 / 0.65);
+    --scrim-subtle: oklch(0.145 0 0 / 0.35);
+  }
+
+  :is(.dark, [data-theme="dark"]),
+  :is(.dark, [data-theme="dark"]) [data-color-scope="app"],
+  [data-color-scope="app"]:is(.dark, [data-theme="dark"]) {
+    color-scheme: dark;
+    --background: oklch(0.118 0 0);
+    --foreground: oklch(0.965 0 0);
+    --card: oklch(0.142 0 0);
+    --popover: oklch(0.155 0 0);
+    --secondary: oklch(0.205 0 0);
+    --muted: oklch(0.168 0 0);
+    --muted-foreground: oklch(0.710 0 0);
+    --accent: oklch(0.225 0 0);
+    --destructive: oklch(0.520 0.195 25.331);
+    --border: oklch(0.255 0 0);
+    --scrim-heavy: oklch(0.050 0 0 / 0.8);
+    --scrim-subtle: oklch(0.050 0 0 / 0.55);
+  }
+
+  /* Tier 3b — Subtree Mode Overrides ([data-color-mode="M"]) Follow Root Theme Selectors */
+  [data-color-mode="light"],
+  [data-color-mode="light"] [data-color-scope="app"],
+  [data-color-scope="app"][data-color-mode="light"] {
+    color-scheme: light;
+    --background: oklch(0.976 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(0.985 0 0);
+    --popover: oklch(0.985 0 0);
+    --secondary: oklch(0.945 0 0);
+    --muted: oklch(0.952 0 0);
+    --muted-foreground: oklch(0.450 0 0);
+    --accent: oklch(0.935 0 0);
+    --destructive: oklch(0.500 0.195 27.325);
+    --border: oklch(0.895 0 0);
+    --scrim-heavy: oklch(0.145 0 0 / 0.65);
+    --scrim-subtle: oklch(0.145 0 0 / 0.35);
+  }
+
+  [data-color-mode="dark"],
+  [data-color-mode="dark"] [data-color-scope="app"],
+  [data-color-scope="app"][data-color-mode="dark"] {
+    color-scheme: dark;
+    --background: oklch(0.118 0 0);
+    --foreground: oklch(0.965 0 0);
+    --card: oklch(0.142 0 0);
+    --popover: oklch(0.155 0 0);
+    --secondary: oklch(0.205 0 0);
+    --muted: oklch(0.168 0 0);
+    --muted-foreground: oklch(0.710 0 0);
+    --accent: oklch(0.225 0 0);
+    --destructive: oklch(0.520 0.195 25.331);
+    --border: oklch(0.255 0 0);
+    --scrim-heavy: oklch(0.050 0 0 / 0.8);
+    --scrim-subtle: oklch(0.050 0 0 / 0.55);
+  }
+
+  /* 4. Tier 4 — Explicit Runtime Modes + Secondary Scope ("landing") [Specificity: 0,2,0]
+   *    Root theme selectors emit BEFORE subtree overrides. */
+  :is(.light, [data-theme="light"]) [data-color-scope="landing"],
+  [data-color-scope="landing"] :is(.light, [data-theme="light"]):not([data-color-scope]),
+  [data-color-scope="landing"]:is(.light, [data-theme="light"]) {
+    color-scheme: light;
+    --background: oklch(0.976 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(0.985 0 0);
+    --popover: oklch(0.985 0 0);
+    --secondary: oklch(0.945 0 0);
+    --muted: oklch(0.952 0 0);
+    --muted-foreground: oklch(0.450 0 0);
+    --accent: oklch(0.935 0 0);
+    --destructive: oklch(0.500 0.195 27.325);
+    --border: oklch(0.895 0 0);
+    --scrim-heavy: oklch(0.145 0 0 / 0.65);
+    --scrim-subtle: oklch(0.145 0 0 / 0.35);
+  }
+
+  :is(.dark, [data-theme="dark"]) [data-color-scope="landing"],
+  [data-color-scope="landing"] :is(.dark, [data-theme="dark"]):not([data-color-scope]),
+  [data-color-scope="landing"]:is(.dark, [data-theme="dark"]) {
+    color-scheme: dark;
+    --background: oklch(0.118 0 0);
+    --foreground: oklch(0.965 0 0);
+    --card: oklch(0.142 0 0);
+    --popover: oklch(0.155 0 0);
+    --secondary: oklch(0.205 0 0);
+    --muted: oklch(0.168 0 0);
+    --muted-foreground: oklch(0.710 0 0);
+    --accent: oklch(0.225 0 0);
+    --destructive: oklch(0.520 0.195 25.331);
+    --border: oklch(0.255 0 0);
+    --scrim-heavy: oklch(0.050 0 0 / 0.8);
+    --scrim-subtle: oklch(0.050 0 0 / 0.55);
+  }
+
+  /* Tier 4b — Subtree Mode Overrides + Secondary Scope ("landing") Follow Root Theme Selectors */
+  [data-color-mode="light"] [data-color-scope="landing"],
+  [data-color-scope="landing"] [data-color-mode="light"]:not([data-color-scope]),
+  [data-color-scope="landing"][data-color-mode="light"] {
+    color-scheme: light;
+    --background: oklch(0.976 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(0.985 0 0);
+    --popover: oklch(0.985 0 0);
+    --secondary: oklch(0.945 0 0);
+    --muted: oklch(0.952 0 0);
+    --muted-foreground: oklch(0.450 0 0);
+    --accent: oklch(0.935 0 0);
+    --destructive: oklch(0.500 0.195 27.325);
+    --border: oklch(0.895 0 0);
+    --scrim-heavy: oklch(0.145 0 0 / 0.65);
+    --scrim-subtle: oklch(0.145 0 0 / 0.35);
+  }
+
+  [data-color-mode="dark"] [data-color-scope="landing"],
+  [data-color-scope="landing"] [data-color-mode="dark"]:not([data-color-scope]),
+  [data-color-scope="landing"][data-color-mode="dark"] {
+    color-scheme: dark;
+    --background: oklch(0.118 0 0);
+    --foreground: oklch(0.965 0 0);
+    --card: oklch(0.142 0 0);
+    --popover: oklch(0.155 0 0);
+    --secondary: oklch(0.205 0 0);
+    --muted: oklch(0.168 0 0);
+    --muted-foreground: oklch(0.710 0 0);
+    --accent: oklch(0.225 0 0);
+    --destructive: oklch(0.520 0.195 25.331);
+    --border: oklch(0.255 0 0);
+    --scrim-heavy: oklch(0.050 0 0 / 0.8);
+    --scrim-subtle: oklch(0.050 0 0 / 0.55);
+  }
+
+  /* 5. Tier 5 — Deterministic Subtree Inversion ([data-color-mode="invert"])
+   *    5a Default-root invert -> 5b Root-theme invert -> 5c Subtree-override invert */
+  :where(:root:not(.dark, [data-theme], [data-color-mode])) [data-color-mode="invert"]:not([data-color-scope]),
+  :where(:root:not(.dark, [data-theme], [data-color-mode])) [data-color-scope="app"][data-color-mode="invert"],
+  :is(.light, [data-theme="light"]) [data-color-mode="invert"]:not([data-color-scope]),
+  :is(.light, [data-theme="light"]) [data-color-scope="app"][data-color-mode="invert"] {
+    color-scheme: dark;
+    --background: oklch(0.118 0 0);
+    --foreground: oklch(0.965 0 0);
+    --card: oklch(0.142 0 0);
+    --popover: oklch(0.155 0 0);
+    --secondary: oklch(0.205 0 0);
+    --muted: oklch(0.168 0 0);
+    --muted-foreground: oklch(0.710 0 0);
+    --accent: oklch(0.225 0 0);
+    --destructive: oklch(0.520 0.195 25.331);
+    --border: oklch(0.255 0 0);
+    --scrim-heavy: oklch(0.050 0 0 / 0.8);
+    --scrim-subtle: oklch(0.050 0 0 / 0.55);
+  }
+
+  :where(:root:not(.dark, [data-theme], [data-color-mode])) [data-color-scope="landing"] [data-color-mode="invert"]:not([data-color-scope]),
+  :where(:root:not(.dark, [data-theme], [data-color-mode])) [data-color-scope="landing"][data-color-mode="invert"],
+  :is(.light, [data-theme="light"]) [data-color-scope="landing"] [data-color-mode="invert"]:not([data-color-scope]),
+  [data-color-scope="landing"] :is(.light, [data-theme="light"]) [data-color-mode="invert"]:not([data-color-scope]),
+  :is(.light, [data-theme="light"]) [data-color-scope="landing"][data-color-mode="invert"] {
+    color-scheme: dark;
+    --background: oklch(0.118 0 0);
+    --foreground: oklch(0.965 0 0);
+    --card: oklch(0.142 0 0);
+    --popover: oklch(0.155 0 0);
+    --secondary: oklch(0.205 0 0);
+    --muted: oklch(0.168 0 0);
+    --muted-foreground: oklch(0.710 0 0);
+    --accent: oklch(0.225 0 0);
+    --destructive: oklch(0.520 0.195 25.331);
+    --border: oklch(0.255 0 0);
+    --scrim-heavy: oklch(0.050 0 0 / 0.8);
+    --scrim-subtle: oklch(0.050 0 0 / 0.55);
+  }
+
+  :is(.dark, [data-theme="dark"]) [data-color-mode="invert"]:not([data-color-scope]),
+  :is(.dark, [data-theme="dark"]) [data-color-scope="app"][data-color-mode="invert"] {
+    color-scheme: light;
+    --background: oklch(0.976 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(0.985 0 0);
+    --popover: oklch(0.985 0 0);
+    --secondary: oklch(0.945 0 0);
+    --muted: oklch(0.952 0 0);
+    --muted-foreground: oklch(0.450 0 0);
+    --accent: oklch(0.935 0 0);
+    --destructive: oklch(0.500 0.195 27.325);
+    --border: oklch(0.895 0 0);
+    --scrim-heavy: oklch(0.145 0 0 / 0.65);
+    --scrim-subtle: oklch(0.145 0 0 / 0.35);
+  }
+
+  :is(.dark, [data-theme="dark"]) [data-color-scope="landing"] [data-color-mode="invert"]:not([data-color-scope]),
+  [data-color-scope="landing"] :is(.dark, [data-theme="dark"]) [data-color-mode="invert"]:not([data-color-scope]),
+  :is(.dark, [data-theme="dark"]) [data-color-scope="landing"][data-color-mode="invert"] {
+    color-scheme: light;
+    --background: oklch(0.976 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(0.985 0 0);
+    --popover: oklch(0.985 0 0);
+    --secondary: oklch(0.945 0 0);
+    --muted: oklch(0.952 0 0);
+    --muted-foreground: oklch(0.450 0 0);
+    --accent: oklch(0.935 0 0);
+    --destructive: oklch(0.500 0.195 27.325);
+    --border: oklch(0.895 0 0);
+    --scrim-heavy: oklch(0.145 0 0 / 0.65);
+    --scrim-subtle: oklch(0.145 0 0 / 0.35);
+  }
+
+  /* Tier 5c — Subtree-Override Invert Always Follows Root-Theme Invert */
+  :is([data-color-mode="light"]) [data-color-mode="invert"]:not([data-color-scope]),
+  :is([data-color-mode="light"]) [data-color-scope="app"][data-color-mode="invert"] {
+    color-scheme: dark;
+    --background: oklch(0.118 0 0);
+    --foreground: oklch(0.965 0 0);
+    --card: oklch(0.142 0 0);
+    --popover: oklch(0.155 0 0);
+    --secondary: oklch(0.205 0 0);
+    --muted: oklch(0.168 0 0);
+    --muted-foreground: oklch(0.710 0 0);
+    --accent: oklch(0.225 0 0);
+    --destructive: oklch(0.520 0.195 25.331);
+    --border: oklch(0.255 0 0);
+    --scrim-heavy: oklch(0.050 0 0 / 0.8);
+    --scrim-subtle: oklch(0.050 0 0 / 0.55);
+  }
+
+  :is([data-color-mode="light"]) [data-color-scope="landing"] [data-color-mode="invert"]:not([data-color-scope]),
+  [data-color-scope="landing"] :is([data-color-mode="light"]) [data-color-mode="invert"]:not([data-color-scope]),
+  :is([data-color-mode="light"]) [data-color-scope="landing"][data-color-mode="invert"] {
+    color-scheme: dark;
+    --background: oklch(0.118 0 0);
+    --foreground: oklch(0.965 0 0);
+    --card: oklch(0.142 0 0);
+    --popover: oklch(0.155 0 0);
+    --secondary: oklch(0.205 0 0);
+    --muted: oklch(0.168 0 0);
+    --muted-foreground: oklch(0.710 0 0);
+    --accent: oklch(0.225 0 0);
+    --destructive: oklch(0.520 0.195 25.331);
+    --border: oklch(0.255 0 0);
+    --scrim-heavy: oklch(0.050 0 0 / 0.8);
+    --scrim-subtle: oklch(0.050 0 0 / 0.55);
+  }
+
+  :is([data-color-mode="dark"]) [data-color-mode="invert"]:not([data-color-scope]),
+  :is([data-color-mode="dark"]) [data-color-scope="app"][data-color-mode="invert"] {
+    color-scheme: light;
+    --background: oklch(0.976 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(0.985 0 0);
+    --popover: oklch(0.985 0 0);
+    --secondary: oklch(0.945 0 0);
+    --muted: oklch(0.952 0 0);
+    --muted-foreground: oklch(0.450 0 0);
+    --accent: oklch(0.935 0 0);
+    --destructive: oklch(0.500 0.195 27.325);
+    --border: oklch(0.895 0 0);
+    --scrim-heavy: oklch(0.145 0 0 / 0.65);
+    --scrim-subtle: oklch(0.145 0 0 / 0.35);
+  }
+
+  :is([data-color-mode="dark"]) [data-color-scope="landing"] [data-color-mode="invert"]:not([data-color-scope]),
+  [data-color-scope="landing"] :is([data-color-mode="dark"]) [data-color-mode="invert"]:not([data-color-scope]),
+  :is([data-color-mode="dark"]) [data-color-scope="landing"][data-color-mode="invert"] {
+    color-scheme: light;
+    --background: oklch(0.976 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(0.985 0 0);
+    --popover: oklch(0.985 0 0);
+    --secondary: oklch(0.945 0 0);
+    --muted: oklch(0.952 0 0);
+    --muted-foreground: oklch(0.450 0 0);
+    --accent: oklch(0.935 0 0);
+    --destructive: oklch(0.500 0.195 27.325);
+    --border: oklch(0.895 0 0);
+    --scrim-heavy: oklch(0.145 0 0 / 0.65);
+    --scrim-subtle: oklch(0.145 0 0 / 0.35);
+  }
+}
+
+/* 6. Per-Cell Deterministic High-Contrast Safety (Zero !important, Zero var() Cycles, Deduplicated per Tier) */
+@layer color.safety {
+  @media (prefers-contrast: more) {
+    /* 6a. Root theme selectors emit BEFORE subtree override selectors */
+    :root,
+    :is(.light, [data-theme="light"]) {
+      --muted-foreground: oklch(0.448 0 0);
+      --border: oklch(0.651 0 0);
+      --input: oklch(0.651 0 0);
+    }
+
+    :is(.dark, [data-theme="dark"]) {
+      --muted-foreground: oklch(0.710 0 0);
+      --border: oklch(0.472 0 0);
+      --input: oklch(0.472 0 0);
+    }
+
+    /* 6b. Subtree mode overrides ([data-color-mode="M"]) follow root theme selectors */
+    [data-color-mode="light"] {
+      --muted-foreground: oklch(0.448 0 0);
+      --border: oklch(0.651 0 0);
+      --input: oklch(0.651 0 0);
+    }
+
+    [data-color-mode="dark"] {
+      --muted-foreground: oklch(0.710 0 0);
+      --border: oklch(0.472 0 0);
+      --input: oklch(0.472 0 0);
+    }
+
+    /* 6c. Root-theme invert -> 6d. Subtree-override invert */
+    :where(:root:not(.dark, [data-theme], [data-color-mode])) [data-color-mode="invert"],
+    :is(.light, [data-theme="light"]) [data-color-mode="invert"] {
+      --muted-foreground: oklch(0.710 0 0);
+      --border: oklch(0.472 0 0);
+      --input: oklch(0.472 0 0);
+    }
+
+    :is(.dark, [data-theme="dark"]) [data-color-mode="invert"] {
+      --muted-foreground: oklch(0.448 0 0);
+      --border: oklch(0.651 0 0);
+      --input: oklch(0.651 0 0);
+    }
+
+    :is([data-color-mode="light"]) [data-color-mode="invert"] {
+      --muted-foreground: oklch(0.710 0 0);
+      --border: oklch(0.472 0 0);
+      --input: oklch(0.472 0 0);
+    }
+
+    :is([data-color-mode="dark"]) [data-color-mode="invert"] {
+      --muted-foreground: oklch(0.448 0 0);
+      --border: oklch(0.651 0 0);
+      --input: oklch(0.651 0 0);
+    }
+  }
+
+  @media (forced-colors: active) {
+    :root,
+    [data-color-scope],
+    [data-color-mode] {
+      --border: CanvasText;
+      --ring: Highlight;
+    }
+  }
+}

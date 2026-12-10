@@ -31,7 +31,7 @@
   - `.agents/rules/infra.md`
   - `.agents/rules/seo-analytics.md`
 - **Ownership Boundary (`spine-manifest.json`):**
-  - `umbrella_owned`: Governance rules, CI/release workflows, `scripts/doctor.mjs`, `scripts/gen-headers.mjs`, `public/_headers`, `src/app/satisium-tokens.css`, `src/lib/csp.mjs`, `src/lib/analytics.ts`, consent, and legal pages. Synced from `satisium-core`.
+  - `umbrella_owned`: Governance rules, CI/release workflows, `scripts/doctor.mjs`, `scripts/gen-headers.mjs`, `public/_headers`, `src/styles/*`, `scripts/check-design-contract.mjs`, `.agents/skills/*`, `src/lib/csp.mjs`, `src/lib/analytics.ts`, consent, and legal pages. Synced from `satisium-core`.
   - `app_owned`: `src/config/site.ts`, `src/app/globals.css`, `src/app/layout.tsx`, `src/app/page.tsx`, `src/core/`, `src/lib/routes.ts`, `src/lib/nav.ts`, `src/lib/env.ts`, `.satisium/plan/`, `.satisium/readiness.json`, `package.json`, `README.md`.
 
 ## 4. Zero-Key Boot
@@ -56,3 +56,10 @@
 - **Strict Env Gate:** `isAnalyticsEnabled()` in `src/lib/analytics.ts` enables GA4 and PostHog only when `NODE_ENV === "production"` and (`NEXT_PUBLIC_CF_PAGES_BRANCH === "main"` or `NEXT_PUBLIC_APP_ENV === "production"`), suppressing telemetry on `localhost` and `*.pages.dev` previews.
 - **Consent & Unified Events:** `src/lib/consent.tsx` persists consent (`pending` / `accepted` / `declined`) with cross-tab `storage` sync. `trackEvent()` dispatches to both GA4 and PostHog only when `isAnalyticsEnabled() && hasConsent()`, enriched with `app_name` and `app_version`.
 - **SEO & CSP Invariants:** `src/app/sitemap.ts` and `src/app/robots.ts` derive origins from `siteConfig.url`, root Cloudflare DNS TXT handles Google verification, and `scripts/doctor.mjs` enforces `public/_headers` CSP and `*.pages.dev` `noindex` in CI.
+
+<!-- design-contract:start -->
+
+## Design System Contract
+
+Read `.agents/skills/design-contract/SKILL.md` (and domain skills under `.agents/skills/`) before editing UI or CSS, and run `node scripts/check-design-contract.mjs --changed` to verify zero contract drift.
+<!-- design-contract:end -->

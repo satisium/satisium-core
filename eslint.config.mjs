@@ -145,7 +145,14 @@ const eslintConfig = defineConfig([
       ],
     },
   },
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
+  globalIgnores([
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+    "scripts/check-design-contract.mjs",
+    "src/styles/**",
+  ]),
 ]);
 
 export default eslintConfig;

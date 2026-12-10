@@ -29,7 +29,7 @@ export function ErrorState({
       )}
     >
       <div className="flex flex-col gap-1.5">
-        <h3 className="font-heading text-h6 font-bold text-foreground">
+        <h3 className="text-h6 font-heading font-bold text-foreground">
           {title}
         </h3>
         {description ? (

@@ -1,6 +1,16 @@
+@layer theme, base, surface, color.base, type.base, type.role, motion.base, components, color.safety, type.safety, motion.safety, utilities;
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "./satisium-tokens.css";
+
+/* design-contract:start */
+@import "../styles/surface.css";
+@import "../styles/color/color.generated.css";
+@import "../styles/color/color.tailwind.css";
+@import "../styles/type/type.generated.css";
+@import "../styles/type/type.tailwind.css";
+@import "../styles/motion/motion.generated.css";
+@import "../styles/motion/motion.tailwind.css";
+/* design-contract:end */
 
 /* App-specific styles go below this line.
-   Do NOT edit satisium-tokens.css directly — it is Umbrella-Owned and synced from satisium-core. */
+   Do NOT hand-edit src/styles/* — compiled detached outputs from the Satisium Design System. */

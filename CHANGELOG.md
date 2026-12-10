@@ -2,31 +2,27 @@
 
 ## [1.3.0](https://github.com/satisium/satisium-core/compare/v1.2.2...v1.3.0) (2026-11-30)
 
-
 ### Features
 
-* **ci:** add Direct Upload deploy template and sync Gear 1 infra docs ([#16](https://github.com/satisium/satisium-core/issues/16)) ([e12fcfb](https://github.com/satisium/satisium-core/commit/e12fcfb9881942fa82a1d533448c548d4c3896ff))
+- **ci:** add Direct Upload deploy template and sync Gear 1 infra docs ([#16](https://github.com/satisium/satisium-core/issues/16)) ([e12fcfb](https://github.com/satisium/satisium-core/commit/e12fcfb9881942fa82a1d533448c548d4c3896ff))
 
 ## [1.2.2](https://github.com/satisium/satisium-core/compare/v1.2.1...v1.2.2) (2026-11-30)
 
-
 ### Bug Fixes
 
-* **infra:** default Gear 1 static export, auto-run prebuild headers, and noindex pages.dev ([#14](https://github.com/satisium/satisium-core/issues/14)) ([c15f3f5](https://github.com/satisium/satisium-core/commit/c15f3f52a328c86045878a42e801dc4a3018fadb))
+- **infra:** default Gear 1 static export, auto-run prebuild headers, and noindex pages.dev ([#14](https://github.com/satisium/satisium-core/issues/14)) ([c15f3f5](https://github.com/satisium/satisium-core/commit/c15f3f52a328c86045878a42e801dc4a3018fadb))
 
 ## [1.2.1](https://github.com/satisium/satisium-core/compare/v1.2.0...v1.2.1) (2026-11-29)
 
-
 ### Bug Fixes
 
-* enforce doctor invariants in CI, fix CSP/header parity, and harden secret guard ([#12](https://github.com/satisium/satisium-core/issues/12)) ([5df8797](https://github.com/satisium/satisium-core/commit/5df879773ee39a6dcda4f5e04f91787b16e0f08c))
+- enforce doctor invariants in CI, fix CSP/header parity, and harden secret guard ([#12](https://github.com/satisium/satisium-core/issues/12)) ([5df8797](https://github.com/satisium/satisium-core/commit/5df879773ee39a6dcda4f5e04f91787b16e0f08c))
 
 ## [1.2.0](https://github.com/satisium/satisium-core/compare/v1.1.0...v1.2.0) (2026-11-29)
 
-
 ### Features
 
-* lock Canon v2.0.0 env contract, static _headers generator, and docs ([#9](https://github.com/satisium/satisium-core/issues/9)) ([ed5c98b](https://github.com/satisium/satisium-core/commit/ed5c98b6754893ae52a27e3faaad6bc37125f2b1))
+- lock Canon v2.0.0 env contract, static _headers generator, and docs ([#9](https://github.com/satisium/satisium-core/issues/9)) ([ed5c98b](https://github.com/satisium/satisium-core/commit/ed5c98b6754893ae52a27e3faaad6bc37125f2b1))
 
 ## [1.1.0](https://github.com/satisium/satisium-core/compare/v1.0.0...v1.1.0) (2026-11-29)
 

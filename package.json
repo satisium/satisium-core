@@ -25,6 +25,8 @@
     "gen:headers": "node scripts/gen-headers.mjs",
     "spine:validate": "node scripts/sync-spine.mjs --validate",
     "spine:sync": "node scripts/sync-spine.mjs",
+    "verify:design:fast": "node scripts/check-design-contract.mjs --changed",
+    "verify:design": "node scripts/check-design-contract.mjs",
     "analyze": "ANALYZE=true next build",
     "prepare": "lefthook install"
   },
