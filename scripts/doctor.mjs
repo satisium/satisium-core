@@ -117,34 +117,16 @@ function runInvariants() {
     );
   }
 
-  // 4. OKLCH / zero raw hex-gray or Tailwind gray scales across src/components/** and src/app/**
-  const hexExempt = new Set([
-    "src/app/api/og/route.tsx",
-    "src/app/manifest.ts",
-    "src/app/layout.tsx",
-    "src/components/icons.tsx",
-    "src/components/satisium-logo.tsx",
-    "src/app/globals.css",
-    "src/app/satisium-tokens.css",
-  ]);
-  const uiFiles = [
-    ...walk(path.join(root, "src/components"), (f) => /\.(ts|tsx)$/.test(f)),
-    ...walk(path.join(root, "src/app"), (f) => /\.(ts|tsx|css)$/.test(f)),
-  ];
-  const rawGrayRe =
-    /\b(?:bg|text|border|ring)-(?:zinc|slate|neutral|gray|stone)-\d{2,3}\b/;
-  const rawHexRe = /#[0-9a-fA-F]{3,8}\b/;
-  for (const rel of uiFiles) {
-    if (hexExempt.has(rel)) continue;
-    const content = fs.readFileSync(path.join(root, rel), "utf8");
-    if (rawGrayRe.test(content)) {
-      failures.push(
-        `Design token violation: raw Tailwind gray scale in ${rel}.`,
-      );
-    }
-    if (rawHexRe.test(content)) {
-      failures.push(`Design token violation: raw hex color in ${rel}.`);
-    }
+  // 4. Detached Design System Contract check (scripts/check-design-contract.mjs)
+  const contractRes = spawnSync(
+    process.execPath,
+    [path.join(root, "scripts/check-design-contract.mjs")],
+    { cwd: root, encoding: "utf8" },
+  );
+  if (contractRes.status !== 0) {
+    failures.push(
+      `Design contract check failed:\n${(contractRes.stdout || contractRes.stderr || "").trim()}`,
+    );
   }
 
   // 5. Typed ROUTES check: no hardcoded internal href="/..." literals in src/components/**
@@ -253,7 +235,7 @@ function runInvariants() {
   console.log("  ✓ Domain purity (*.satisium.com for pillar=design)");
   console.log(`  ✓ Zero-key env parity (${exampleKeys.size} vars)`);
   console.log("  ✓ Zero ghost paths (AGENTS.md, knip.json, vitest.config.ts)");
-  console.log("  ✓ OKLCH token purity (no raw hex or Tailwind gray scales)");
+  console.log("  ✓ Design contract purity (check-design-contract.mjs)");
   console.log(
     '  ✓ Typed ROUTES check (no hardcoded href="/..." in src/components)',
   );

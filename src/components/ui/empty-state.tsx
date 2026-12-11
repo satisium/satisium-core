@@ -38,11 +38,14 @@ export function EmptyState({
       ) : null}
 
       <div className="flex flex-col gap-1.5">
-        <h3 className="text-h6 font-heading font-bold text-foreground">
+        <h3 data-type-role="title-sm" className="text-foreground">
           {title}
         </h3>
         {description ? (
-          <p className="max-w-sm text-sm text-balance text-muted-foreground">
+          <p
+            data-type-role="body-sm"
+            className="max-w-sm text-balance text-muted-foreground"
+          >
             {description}
           </p>
         ) : null}

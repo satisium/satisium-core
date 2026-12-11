@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T09:56:12.938Z",
+  "generated_at": "2026-12-11T06:07:54.787Z",
   "app_routes": [
     "/api/health",
     "/api/og",
@@ -11,16 +11,18 @@
   ],
   "core_files": ["src/core/example.ts"],
   "env_example_keys": [
-    "NEXT_PUBLIC_APP_URL",
+    "NEXT_PUBLIC_APP_ENV",
+    "NEXT_PUBLIC_CF_PAGES_BRANCH",
     "NEXT_PUBLIC_SITE_URL",
+    "NEXT_PUBLIC_APP_URL",
     "NEXT_PUBLIC_POSTHOG_KEY",
-    "NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN",
     "NEXT_PUBLIC_POSTHOG_HOST",
     "NEXT_PUBLIC_GA_MEASUREMENT_ID",
-    "NEXT_PUBLIC_VERCEL_ENV"
+    "NEXT_PUBLIC_SPONSOR_ENABLED"
   ],
   "package_scripts": [
     "dev",
+    "prebuild",
     "build",
     "start",
     "lint",
@@ -30,10 +32,14 @@
     "knip",
     "test",
     "doctor",
+    "doctor:invariants",
     "doctor:release",
     "context:sync",
+    "gen:headers",
     "spine:validate",
     "spine:sync",
+    "verify:design:fast",
+    "verify:design",
     "analyze",
     "prepare"
   ],
@@ -42,5 +48,5 @@
     "src/core/example.test.ts",
     "src/lib/__tests__/analytics.test.ts"
   ],
-  "vitest_test_count": 5
+  "vitest_test_count": 9
 }
