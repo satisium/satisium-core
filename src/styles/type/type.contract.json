@@ -8,7 +8,9 @@
     "styles/type/type.generated.*",
     "src/styles/type/type.generated.*",
     "styles/typeset.css",
-    "src/styles/typeset.css"
+    "src/styles/typeset.css",
+    "styles/app-chrome.css",
+    "src/styles/app-chrome.css"
   ],
   "quarantine": [
     ".typeset"
@@ -16,19 +18,42 @@
   "scopes": {
     "app": {
       "exclusiveRoles": [
-        "kpi"
+        "control",
+        "kpi",
+        "mono-xs",
+        "nano",
+        "panel-title"
       ],
       "paths": [
         "src/app/**",
         "src/components/**"
       ]
     },
+    "docs": {
+      "exclusiveRoles": [
+        "nav-item",
+        "nav-section",
+        "toc-item"
+      ],
+      "paths": [
+        "src/app/(site)/docs/**",
+        "src/app/docs/**",
+        "src/components/docs/**",
+        "src/components/mdx/**",
+        "src/components/mdx-components.tsx"
+      ]
+    },
     "landing": {
       "exclusiveRoles": [
-        "heroDisplay"
+        "display",
+        "display-sm",
+        "heroDisplay",
+        "lead"
       ],
       "paths": [
         "src/app/(marketing)/**",
+        "src/app/(site)/page.tsx",
+        "src/components/home/**",
         "src/components/landing/**"
       ]
     }
@@ -40,7 +65,8 @@
     "mono-sm",
     "label",
     "caption",
-    "eyebrow"
+    "eyebrow",
+    "title-md"
   ],
   "socket": "type",
   "specVersion": "1.9",

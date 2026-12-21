@@ -7,7 +7,7 @@ export default function NotFoundPage() {
   return (
     <div className="flex min-h-screen w-full items-center justify-center p-6">
       <div className="flex w-full max-w-md flex-col items-center text-center">
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1 backdrop-blur-md">
+        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1 surface-glass-md">
           <span className="relative flex h-1.5 w-1.5 items-center justify-center">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-muted-foreground" />
             <span className="relative inline-flex size-1.5 rounded-full bg-muted-foreground" />

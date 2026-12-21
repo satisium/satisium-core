@@ -28,7 +28,7 @@ Ownership is enforced by `spine-manifest.json`:
 - **`umbrella_owned` (Spine-Synced):**
   - `.agents/rules/` — Engineering, design, git, GitHub, infra, brand, and SEO/analytics rules
   - `src/lib/csp.mjs`, `src/lib/analytics.ts`, `src/components/analytics-provider.tsx`, `src/components/consent-banner.tsx`
-  - `public/_headers` (generated via `pnpm gen:headers`), `src/app/satisium-tokens.css`, legal pages, `scripts/doctor.mjs`
+  - `public/_headers` (generated via `pnpm gen:headers`), detached DS v2.0 sockets under `src/styles/{surface,color,type,motion}/*` + `src/styles/typeset.css` + `src/styles/app-chrome.css`, 6 AI skills under `.agents/skills/*`, `scripts/check-design-contract.mjs`, `scripts/surface/check.mjs`, legal pages, `scripts/doctor.mjs`
 
 ## Deployment Gears (Cloudflare)
 

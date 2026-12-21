@@ -2,15 +2,25 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@custom-variant dark (&:is(.dark *));
+
 /* design-contract:start */
-@import "../styles/surface.css";
+@import "../styles/surface/surface.generated.css";
+@import "../styles/surface/surface.tailwind.css";
+
 @import "../styles/color/color.generated.css";
 @import "../styles/color/color.tailwind.css";
+
+@import "../styles/typeset.css" layer(type.base);
 @import "../styles/type/type.generated.css";
 @import "../styles/type/type.tailwind.css";
+
 @import "../styles/motion/motion.generated.css";
 @import "../styles/motion/motion.tailwind.css";
+
+@import "../styles/app-chrome.css";
 /* design-contract:end */
 
 /* App-specific styles go below this line.
-   Do NOT hand-edit src/styles/* — compiled detached outputs from the Satisium Design System. */
+   Do NOT hand-edit src/styles/{surface,color,type,motion}/* or src/styles/typeset.css —
+   compiled detached outputs from the Satisium Design System. */
