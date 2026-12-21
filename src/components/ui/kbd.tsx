@@ -1,3 +1,7 @@
+"use client";
+
+import * as React from "react";
+import { formatHotkey, isApplePlatform } from "@/lib/hotkeys";
 import { cn } from "@/lib/utils";
 
 function Kbd({ className, ...props }: React.ComponentProps<"kbd">) {
@@ -6,7 +10,7 @@ function Kbd({ className, ...props }: React.ComponentProps<"kbd">) {
       data-slot="kbd"
       data-type-role="caption"
       className={cn(
-        "pointer-events-none inline-flex h-5 w-fit min-w-5 items-center justify-center gap-1 rounded-sm bg-muted px-1 font-medium text-muted-foreground select-none in-data-[slot=tooltip-content]:bg-background/20 in-data-[slot=tooltip-content]:text-background [&_svg:not([class*='size-'])]:size-3",
+        "tactile-sheen-subtle pointer-events-none inline-flex h-5 w-fit min-w-5 items-center justify-center gap-1 rounded-sm bg-muted px-1 font-medium text-muted-foreground select-none in-data-[slot=tooltip-content]:bg-secondary in-data-[slot=tooltip-content]:text-foreground [&_svg:not([class*='size-'])]:size-3",
         className,
       )}
       {...props}
@@ -24,4 +28,15 @@ function KbdGroup({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-export { Kbd, KbdGroup };
+function KbdShortcut({
+  keys,
+  className,
+}: {
+  keys: string;
+  className?: string;
+}) {
+  const apple = React.useMemo(() => isApplePlatform(), []);
+  return <Kbd className={className}>{formatHotkey(keys, apple)}</Kbd>;
+}
+
+export { Kbd, KbdGroup, KbdShortcut };

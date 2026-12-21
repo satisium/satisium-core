@@ -24,7 +24,7 @@ export function ErrorState({
     <div
       role="alert"
       className={cn(
-        "flex flex-col items-center justify-center gap-4 rounded-3xl border border-border bg-card px-6 py-16 text-center",
+        "flex flex-col items-center justify-center gap-4 rounded-2xl bg-muted px-6 py-16 text-center",
         className,
       )}
     >
@@ -47,7 +47,7 @@ export function ErrorState({
           <button
             onClick={reset}
             data-type-role="label"
-            className="rounded-lg bg-primary px-4 py-2 text-primary-foreground transition-colors hover:bg-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            className="rounded-lg bg-primary px-4 py-2 text-primary-foreground motion-instant hover:bg-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
             Try again
           </button>
