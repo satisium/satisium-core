@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /* Universal Design Contract Checker — Zero-Dependency Standalone Script (Do Not Edit) */
 
-// ../checker/dist/cli-entry.js
+// ../The Satisium Umbrella/design-system/packages/checker/dist/cli-entry.js
 import process2 from "node:process";
 
-// ../checker/dist/contracts.js
+// ../The Satisium Umbrella/design-system/packages/checker/dist/contracts.js
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 var SUPPORTED_CONTRACT_VERSION = 1;
@@ -129,8 +129,9 @@ function loadWorkspaceContracts(rootDir) {
   const color = readSocketSidecar(rootDir, "color");
   const type = readSocketSidecar(rootDir, "type");
   const motion = readSocketSidecar(rootDir, "motion");
-  const surfaceCssPresent = existsSync(join(rootDir, "src", "styles", "surface.css")) || existsSync(join(rootDir, "styles", "surface.css"));
-  const mode = color || type || motion ? "sidecar" : "guard";
+  const surface = readSocketSidecar(rootDir, "surface");
+  const surfaceCssPresent = Boolean(surface) || existsSync(join(rootDir, "src", "styles", "surface.css")) || existsSync(join(rootDir, "styles", "surface.css"));
+  const mode = color || type || motion || surface ? "sidecar" : "guard";
   const mergedIgnore = new Set(DEFAULT_CHECKER_IGNORE_PATHS);
   for (const p of color?.contract.ignorePaths ?? [])
     mergedIgnore.add(p);
@@ -138,27 +139,30 @@ function loadWorkspaceContracts(rootDir) {
     mergedIgnore.add(p);
   for (const p of motion?.contract.ignorePaths ?? [])
     mergedIgnore.add(p);
+  for (const p of surface?.contract.ignorePaths ?? [])
+    mergedIgnore.add(p);
   return {
     mode,
     color,
     type,
     motion,
+    surface,
     surfaceCssPresent,
     ignorePaths: Array.from(mergedIgnore)
   };
 }
 
-// ../checker/dist/runner.js
+// ../The Satisium Umbrella/design-system/packages/checker/dist/runner.js
 import { execFileSync } from "node:child_process";
 import { existsSync as existsSync2, readdirSync, readFileSync as readFileSync2, statSync } from "node:fs";
 import { join as join2, resolve } from "node:path";
 import { performance } from "node:perf_hooks";
 
-// ../checker/dist/lexer.js
+// ../The Satisium Umbrella/design-system/packages/checker/dist/lexer.js
 var CSS_EXTENSIONS = /* @__PURE__ */ new Set([".css", ".pcss", ".postcss", ".scss"]);
 var SCRIPT_EXTENSIONS = /* @__PURE__ */ new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"]);
 var MARKUP_EXTENSIONS = /* @__PURE__ */ new Set([".vue", ".svelte", ".astro", ".html", ".htm"]);
-var IGNORE_DIRECTIVE_RE = /\b(color|type|motion)-engine-ignore\s*:\s*([^\r\n*]+?)(?:\*\/|-->|$)/gi;
+var IGNORE_DIRECTIVE_RE = /\b(color|type|motion|surface)-engine-ignore\s*:\s*([^\r\n*]+?)(?:\*\/|-->|$)/gi;
 var CSS_PROP_RE = /^(?:--[a-zA-Z0-9_-]+|[a-z][a-z0-9-]*)$/;
 var CSS_VAR_REF_RE = /\bvar\(\s*(--[a-zA-Z0-9_-]+)/g;
 var IMPORTANT_SUFFIX_RE = /\s*!important\s*$/i;
@@ -915,7 +919,7 @@ function lexFile(filePath, source) {
   };
 }
 
-// ../checker/dist/rules/helpers.js
+// ../The Satisium Umbrella/design-system/packages/checker/dist/rules/helpers.js
 function parseTailwindToken(raw) {
   const parts = [];
   let bracketDepth = 0;
@@ -957,7 +961,7 @@ function findIdentifierLines(bareCode, identifier) {
   return lines;
 }
 
-// ../checker/dist/rules/color.js
+// ../The Satisium Umbrella/design-system/packages/checker/dist/rules/color.js
 var RAW_COLOR_LITERAL_RE = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch)\s*\(/i;
 var TW_DEFAULT_PALETTE_RE = /^(?:bg|text|border|ring|outline|fill|stroke|from|via|to|decoration|divide|placeholder|accent|caret|shadow)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}(?:\/\d+)?$/;
 var TW_ARBITRARY_COLOR_RE = /^(?:bg|text|border|ring|outline|fill|stroke|from|via|to|decoration|divide|placeholder|accent|caret)-\[(?:#|rgba?\(|hsla?\(|oklch\(|lab\(|lch\(|color\().*\]$/i;
@@ -1154,7 +1158,7 @@ function checkColorRules(lexed, relPath, options) {
   return violations;
 }
 
-// ../checker/dist/rules/motion.js
+// ../The Satisium Umbrella/design-system/packages/checker/dist/rules/motion.js
 var LAYOUT_PROPERTIES = /* @__PURE__ */ new Set([
   "width",
   "height",
@@ -1297,30 +1301,72 @@ function checkMotionRules(lexed, relPath, options) {
   return violations;
 }
 
-// ../checker/dist/rules/surface-spacing.js
+// ../The Satisium Umbrella/design-system/packages/checker/dist/rules/surface-spacing.js
 var TW_ARBITRARY_SURFACE_RE = /^(?:rounded(?:-(?:t|r|b|l|tl|tr|br|bl|s|e|ss|se|es|ee))?|shadow)-\[.+\]$/;
-function checkSurfaceRules(lexed, relPath) {
+var TW_DEAD_BOX_SHADOW_RE = /^shadow-(?:2xs|xs|sm|md|lg|xl|2xl|inner)$/;
+var TW_RAW_DROP_SHADOW_RE = /^drop-shadow-(?:xs|sm|md|lg|xl|2xl)$/;
+var TW_ARBITRARY_Z_RE = /^z-\[.+\]$/;
+var TW_RAW_BACKDROP_BLUR_RE = /^backdrop-blur-(?:xs|sm|md|lg|xl|2xl|3xl)$/;
+var TW_BORDER_CLASS_RE = /^border(?:-(?:t|r|b|l|x|y|s|e|2|4))?$/;
+function checkSurfaceRules(lexed, relPath, options = {}) {
   const violations = [];
-  for (const cls of lexed.classTokens) {
-    const parsed = parseTailwindToken(cls.token);
-    if (!TW_ARBITRARY_SURFACE_RE.test(parsed.base))
-      continue;
-    if (isIgnoredLine(lexed.ignoreDirectives, "color", cls.line) || isIgnoredLine(lexed.ignoreDirectives, "motion", cls.line)) {
-      continue;
-    }
+  const contract = options.contract;
+  const isSuppressed = (line) => isIgnoredLine(lexed.ignoreDirectives, "surface", line) || isIgnoredLine(lexed.ignoreDirectives, "color", line) || isIgnoredLine(lexed.ignoreDirectives, "motion", line);
+  const push = (line, rule, message, severity = "error") => {
+    if (isSuppressed(line))
+      return;
     violations.push({
       filePath: relPath,
-      line: cls.line,
+      line,
       socket: "surface",
-      rule: "surface/arbitrary-bracket",
-      severity: "error",
-      message: `Arbitrary surface bracket "${cls.token}". Use surface.css radius/shadow tokens instead.`
+      rule,
+      severity,
+      message
     });
+  };
+  const hasLayers = Boolean(contract?.layers && Object.keys(contract.layers).length > 0);
+  const hasGlassBlur = Boolean(contract?.glass?.blurSteps?.length);
+  const deadBoxShadows = contract !== void 0 && (contract.elevation?.zeroDefaultShadows === true || contract.elevation?.mode !== "box");
+  const isDropMode = contract?.elevation?.mode === "drop";
+  const isDropDarkNone = isDropMode && contract?.elevation?.darkMode === "none";
+  const borderDefaultNone = contract?.borders?.default === "none";
+  const borderSeverity = contract?.borders?.severity ?? "warning";
+  for (const cls of lexed.classTokens) {
+    const parsed = parseTailwindToken(cls.token);
+    if (TW_ARBITRARY_SURFACE_RE.test(parsed.base)) {
+      push(cls.line, "surface/arbitrary-bracket", `Arbitrary surface bracket "${cls.token}". Use derived surface radius/shadow tokens instead.`);
+      continue;
+    }
+    if (!contract)
+      continue;
+    if (deadBoxShadows && TW_DEAD_BOX_SHADOW_RE.test(parsed.base)) {
+      push(cls.line, "surface/dead-box-shadow", `Box-shadow "${cls.token}" is disabled by surface.config.ts (zeroDefaultShadows/mode).`);
+      continue;
+    }
+    if (isDropDarkNone && cls.token === "dark:drop-shadow-none") {
+      push(cls.line, "surface/manual-dark-drop-shadow", 'Manual "dark:drop-shadow-none" override. Use surface-drop-* tokens instead.');
+      continue;
+    }
+    if (isDropMode && TW_RAW_DROP_SHADOW_RE.test(parsed.base)) {
+      push(cls.line, "surface/raw-drop-shadow", `Raw "${cls.token}". Use registered surface-drop-* tokens instead.`);
+      continue;
+    }
+    if (hasLayers && TW_ARBITRARY_Z_RE.test(parsed.base)) {
+      push(cls.line, "surface/arbitrary-z-index", `Arbitrary z-index "${cls.token}". Use a registered surface-z-* layer token.`);
+      continue;
+    }
+    if (hasGlassBlur && TW_RAW_BACKDROP_BLUR_RE.test(parsed.base)) {
+      push(cls.line, "surface/raw-backdrop-blur", `Raw "${cls.token}". Use a registered surface-glass-* token instead.`);
+      continue;
+    }
+    if (borderDefaultNone && TW_BORDER_CLASS_RE.test(parsed.base)) {
+      push(cls.line, "surface/border-policy", `Border utility "${cls.token}" violates borders.default="none" (annotate with // surface-engine-ignore: <reason> if intentional).`, borderSeverity);
+    }
   }
   return violations;
 }
 
-// ../checker/dist/rules/typography.js
+// ../The Satisium Umbrella/design-system/packages/checker/dist/rules/typography.js
 var CSS_TYPE_PROPERTIES = /* @__PURE__ */ new Set(["font-size", "line-height", "letter-spacing", "font-family"]);
 var INLINE_TYPE_PROPERTIES = /* @__PURE__ */ new Set([
   "fontSize",
@@ -1425,7 +1471,7 @@ function checkTypographyRules(lexed, relPath, options) {
   return violations;
 }
 
-// ../checker/dist/rules/shadcn-guard.js
+// ../The Satisium Umbrella/design-system/packages/checker/dist/rules/shadcn-guard.js
 function checkShadcnGuardRules(lexed, relPath) {
   const violations = [];
   const pushColor = (line, rule, message) => {
@@ -1514,7 +1560,7 @@ function checkShadcnGuardRules(lexed, relPath) {
   return violations;
 }
 
-// ../checker/dist/evaluate.js
+// ../The Satisium Umbrella/design-system/packages/checker/dist/evaluate.js
 function shouldIgnoreFile(relPath, contracts) {
   return matchesAnyGlob(normalizePosixPath(relPath), contracts.ignorePaths);
 }
@@ -1546,7 +1592,9 @@ function evaluateLexedFile(lexed, relPath, contracts, options = {}) {
       }));
     }
     if (contracts.surfaceCssPresent) {
-      raw.push(...checkSurfaceRules(lexed, normPath));
+      raw.push(...checkSurfaceRules(lexed, normPath, {
+        contract: contracts.surface?.contract
+      }));
     }
   }
   if (options.warn) {
@@ -1555,7 +1603,7 @@ function evaluateLexedFile(lexed, relPath, contracts, options = {}) {
   return raw;
 }
 
-// ../checker/dist/runner.js
+// ../The Satisium Umbrella/design-system/packages/checker/dist/runner.js
 var PRUNED_DIRS = /* @__PURE__ */ new Set([
   "node_modules",
   ".git",
@@ -1695,7 +1743,7 @@ function runChecker(options = {}) {
   };
 }
 
-// ../checker/dist/cli-entry.js
+// ../The Satisium Umbrella/design-system/packages/checker/dist/cli-entry.js
 function parseArgs(argv) {
   let cwd = process2.cwd();
   let changed = false;

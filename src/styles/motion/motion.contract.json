@@ -6,7 +6,9 @@
     "**/*.test.*",
     "design-system/**",
     "styles/motion/motion.generated.*",
-    "src/styles/motion/motion.generated.*"
+    "src/styles/motion/motion.generated.*",
+    "styles/app-chrome.css",
+    "src/styles/app-chrome.css"
   ],
   "scopes": {
     "app": {
@@ -15,6 +17,17 @@
       "paths": [
         "src/app/**",
         "src/components/**"
+      ]
+    },
+    "docs": {
+      "exclusiveAttributes": [],
+      "exclusiveExports": [],
+      "paths": [
+        "src/app/(site)/docs/**",
+        "src/app/docs/**",
+        "src/components/docs/**",
+        "src/components/mdx/**",
+        "src/components/mdx-components.tsx"
       ]
     },
     "landing": {
@@ -26,11 +39,13 @@
       ],
       "paths": [
         "src/app/(marketing)/**",
+        "src/app/(site)/page.tsx",
+        "src/components/home/**",
         "src/components/landing/**"
       ]
     }
   },
   "socket": "motion",
-  "specVersion": "1.6",
+  "specVersion": "1.7",
   "tailwindV4Enabled": true
 }

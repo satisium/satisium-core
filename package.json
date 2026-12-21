@@ -27,6 +27,7 @@
     "spine:sync": "node scripts/sync-spine.mjs",
     "verify:design:fast": "node scripts/check-design-contract.mjs --changed",
     "verify:design": "node scripts/check-design-contract.mjs",
+    "verify:surface": "node scripts/surface/check.mjs",
     "analyze": "ANALYZE=true next build",
     "prepare": "lefthook install"
   },
@@ -34,7 +35,6 @@
     "@base-ui/react": "^1.9.0",
     "@hugeicons/core-free-icons": "^4.1.1",
     "@hugeicons/react": "^1.1.6",
-    "@tailwindcss/typography": "^0.5.20",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",

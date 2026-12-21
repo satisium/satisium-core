@@ -59,7 +59,7 @@
 
 <!-- design-contract:start -->
 
-## Design System Contract
+## Design System Contract (DS v2.0)
 
-Read `.agents/skills/design-contract/SKILL.md` (and domain skills under `.agents/skills/`) before editing UI or CSS, and run `node scripts/check-design-contract.mjs --changed` to verify zero contract drift.
+Read `.agents/skills/design-contract/SKILL.md` (and all 5 domain skills under `.agents/skills/`: `color`, `typography`, `motion`, `surface`, `ui-port`) before editing UI or CSS. Run `node scripts/check-design-contract.mjs --changed` and `pnpm verify:surface` to verify zero contract drift. Never hand-edit `src/styles/{surface,color,type,motion}/*` or `src/styles/typeset.css`.
 <!-- design-contract:end -->
