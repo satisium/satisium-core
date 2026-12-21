@@ -30,7 +30,7 @@ export default function NotFoundPage() {
         <div className="mt-10 flex items-center justify-center gap-4">
           <Link
             href={ROUTES.home}
-            className="group relative flex h-10 motion-press items-center gap-2 overflow-hidden rounded-full bg-foreground px-6 font-medium text-background motion-micro focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+            className="group relative flex h-10 motion-press items-center gap-2 overflow-hidden rounded-xl bg-primary px-6 font-medium text-primary-foreground motion-micro focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
           >
             <HugeiconsIcon
               icon={ArrowLeft02Icon}
