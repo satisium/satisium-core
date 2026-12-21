@@ -14,7 +14,7 @@ export function ConsentBanner() {
 
   return (
     // Added animate-in classes so it enters gracefully for first-time users
-    <div className="motion-spring-gentle fixed right-0 bottom-0 left-0 z-50 animate-in bg-background fade-in slide-in-from-bottom-8">
+    <div className="motion-spring-gentle fixed right-0 bottom-0 left-0 surface-z-toast animate-in bg-background fade-in slide-in-from-bottom-8">
       <div className="container mx-auto flex flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-16">
         <p data-type-role="body-sm" className="text-muted-foreground">
           We use analytics to understand how our components are used and to
@@ -34,7 +34,7 @@ export function ConsentBanner() {
           </Button>
           <Button
             size="sm"
-            className="bg-foreground text-background hover:bg-foreground"
+            className="bg-primary text-primary-foreground hover:bg-primary"
             onClick={accept}
           >
             Accept
