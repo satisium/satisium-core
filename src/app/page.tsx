@@ -12,7 +12,7 @@ export default function HomePage() {
       className="mx-auto flex min-h-screen max-w-2xl flex-col justify-between px-6 py-16"
     >
       <div className="space-y-10">
-        <header className="space-y-4 border-b border-border pb-8">
+        <header className="space-y-4 border-border pb-8">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <SatisiumLogo size={32} />
@@ -35,7 +35,7 @@ export default function HomePage() {
 
       <footer
         data-type-role="caption"
-        className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-muted-foreground"
+        className="mt-16 flex flex-wrap items-center justify-between gap-4 border-border pt-6 text-muted-foreground"
       >
         <span>{siteConfig.domain}</span>
         <nav aria-label="Legal" className="flex items-center gap-4">

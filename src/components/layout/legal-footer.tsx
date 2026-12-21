@@ -4,7 +4,7 @@ export function LegalFooter() {
   return (
     <footer
       data-type-role="caption"
-      className="mt-16 border-t border-border pt-8 text-muted-foreground"
+      className="mt-16 border-border pt-8 text-muted-foreground"
     >
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <p>
