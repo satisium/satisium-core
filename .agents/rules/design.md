@@ -3,43 +3,39 @@ trigger: model_decision
 description: "Apply whenever styling components, editing CSS, choosing colors/typography, or building animations and layouts."
 ---
 
-# Design Rules — Quiet Precision
+# Design Director — Quiet Precision
 
-## Color & Tokens
+## 1. Config-First Authority
 
-- Use **OKLCH semantic tokens** exclusively (e.g., `var(--surface-primary)`, `var(--text-primary)`, `var(--border-subtle)`).
-- **Ban raw hex values** (`#fff`, `#09090b`, etc.) in components and stylesheets outside token definitions.
-- **Ban raw Tailwind gray scales** (`bg-zinc-900`, `text-slate-500`, `border-neutral-200`, etc.).
-- **Ban raw color/black/white slash-opacity modifiers** (e.g., `bg-black/50`, `text-white/70`, `bg-zinc-900/50`). Semantic token opacity used by `base-maia` `shadcn/ui` primitives (e.g., `bg-primary/90`, `border-input/50`) is permitted.
+- `design-system/*.config.ts` is the **only** source of truth for visual tokens, typography, prose, motion, and surfaces.
+- Never hardcode token values in prose, skills, or components, and never hand-edit compiled files under `src/styles/`.
+- Always read the live Contract Manifest (first 20 lines of the compiled stylesheet) or `design-system/*.config.ts` before authoring UI.
 
-## Aesthetic & Typography
+## 2. System Routing Table (Follow These Paths)
 
-- Enforce the **"Quiet Precision"** aesthetic: monochrome baseline, high-craft spacing, and hairline borders (`1px` subtle dividers, crisp focus rings).
-- Always apply `tabular-nums` (`font-variant-numeric: tabular-nums`) on numeric readouts, coordinates, token values, sliders, timestamps, and metrics.
-- **UI Kit & Icons:** Use `shadcn/ui` with the **`base-maia` (`@base-ui/react`) + `@hugeicons/react` (`hugeicons`)** stack (using Base UI's `render` prop instead of `asChild`).
+| Domain           | Source Config                     | Compiled Manifest & Sidecar                                                             | Skill                                     | Verify Gate                                                      |
+| :--------------- | :-------------------------------- | :-------------------------------------------------------------------------------------- | :---------------------------------------- | :--------------------------------------------------------------- |
+| **Master**       | `design-system/*.config.ts`       | All `src/styles/*` manifests                                                            | `.agents/skills/design-contract/SKILL.md` | `node scripts/check-design-contract.mjs`                         |
+| **Color**        | `design-system/color.config.ts`   | `src/styles/color/color.generated.css`, `color.contract.json`                           | `.agents/skills/color/SKILL.md`           | `pnpm design:check` + `pnpm test`                                |
+| **Type & Prose** | `design-system/type.config.ts`    | `src/styles/type/type.generated.css`, `type.contract.json`, `src/styles/typeset.css`    | `.agents/skills/typography/SKILL.md`      | `pnpm typeset:check` + `node scripts/check-design-contract.mjs`  |
+| **Motion**       | `design-system/motion.config.ts`  | `src/styles/motion/motion.generated.css`, `motion.generated.ts`, `motion.contract.json` | `.agents/skills/motion/SKILL.md`          | `node scripts/check-design-contract.mjs`                         |
+| **Surface**      | `design-system/surface.config.ts` | `src/styles/surface/surface.generated.css`, `surface.contract.json`                     | `.agents/skills/surface/SKILL.md`         | `pnpm surface:check` + `pnpm verify:surface`                     |
+| **Porting**      | —                                 | All 4 sockets                                                                           | `.agents/skills/ui-port/SKILL.md`         | `node scripts/check-design-contract.mjs` + `pnpm verify:surface` |
 
-## Satisium Visual Grammar (House Aesthetic Laws — DS v2.0)
+## 3. House Visual Language & Grammar
 
-Every Satisium Design tool shares the same visual DNA:
+- **Minimalist & achromatic baseline:** keep interfaces quiet and monochrome; reserve brand accent tokens strictly for brand attribution and surgical focal highlights, never generic primary actions.
+- **Inverted focal actions:** primary CTAs and active states use high-contrast monochrome inversion (`primary` / `primary-foreground`).
+- **Tonal stepping over borders:** separate surfaces using luminance steps (`background`, `muted`, `card`, `secondary`, `accent`) rather than border strokes.
+- **Mode-aware elevation:** avoid default box-shadows; use registered mode-aware elevation utilities only for floating layers (`tooltip`, `popover`, `dialog`, `sheet`, menus).
+- **Concentric squircle geometry:** derive outer and inner corner radii from the surface anchor so nested shapes sit flush; reserve circular rounding strictly for true circles, dots, and spinners.
+- **Instrument typography:** keep UI copy compact, normal-case (never `uppercase` UI chrome), and hierarchy-driven by weight and muted contrast, with `tabular-nums` on telemetry and metrics.
+- **MDX separation:** long-form Markdown renders inside `.typeset` prose; embedded interactive widgets restore UI typography via `data-type-resume`.
+- **Modular workspace symmetry:** studio and docs shells share a multi-column gapped-block layout with top-left brand attribution and quiet bottom-right metadata.
+- **Interruptible motion:** silence is default; prefer CSS utilities for state flips and `motion/react` for spatial/gesture choreography, honoring `prefers-reduced-motion` everywhere.
+- **UI stack:** `@base-ui/react` (`render` prop, never `asChild`) and `@hugeicons/react`.
 
-1. **90% Matte / 10% Tactile Specular Finish:** Calm matte tonal surfaces (`borders.default: "none"`, `superellipse(1.35)` progressive enhancement, `elevation.mode: "drop"` with `darkMode: "none"` and `zeroDefaultShadows: true`). Reserve `.tactile-sheen*` specular highlights (`src/styles/app-chrome.css`) strictly for ~10% focal chrome (brand slabs, primary CTAs, edge-pinned tabs).
-2. **Concentric Geometry & Tray-in-Shell:** Outer panel radii paired with progressively tighter inner card, input, and pill radii (`inner = outer - padding`, max nesting depth = 1) so nested elements sit flush inside their parent container.
-3. **Monochrome `primary` + Separated Brand Accents:** UI action polarity (`primary`, `primary-foreground`, `ring`, `sidebar-primary`) stays monochrome (`oklch(0.180 0 0)` light / `oklch(0.965 0 0)` dark). Reserve `brand` (Vermillion), `brand-group` (Violet), and product-scoped `brand-product` strictly for brand identity and surgical focal indicators.
-4. **3 Scopes & Quarantined Prose (Typeset v1.0):** Use `app`, `docs`, and `landing` scopes (`data-color-scope`, `data-type-scope`, `data-motion-scope`). Long-form Markdown/MDX prose renders inside quarantined `.typeset` (`@layer type.base`, replacing `@tailwindcss/typography`); wrap embedded interactive UI islands in `data-type-resume`.
-5. **Instrument-Grade Micro-Typography & Keycaps:** Tight utilitarian density; normal-case `sans` `eyebrow` labels; mandatory `tabular-nums` on every metric, duration, and coordinate; quiet inline `<Kbd>` keycap badges baked into tabs and actions.
-6. **6 Collision-Free AI Skills:** Read `.agents/skills/{design-contract,color,typography,motion,surface,ui-port}/SKILL.md` before editing UI and run `node scripts/check-design-contract.mjs --changed` + `pnpm verify:surface`.
+## 4. Monetization & Sponsorships
 
-## Motion & Accessibility
-
-- Use Apple-style **interruptible motion** (spring-driven or cancelable CSS/WAAPI transitions with responsive, non-blocking curves) and strict **`prefers-reduced-motion` support**.
-- **Motion & Graphics Selection Matrix:**
-  - **CSS Transitions / Keyframes:** Hover, focus, and simple state flips (zero JS overhead).
-  - **`motion/react`:** Interactive UI, sheets, and interruptible layout choreography.
-  - **`GSAP`:** Complex timelines or scroll choreography (opt-in only).
-  - **`Three.js / GLSL`:** Ambient shaders or 3D product mockups (lazy-loaded canvas).
-  - **Imperative RAF (`TrackConductor`):** 120fps scrubbers/canvas clocks bypassing React re-renders.
-
-## Monetization & Sponsorships
-
-- **Ban display ad networks:** Programmatic display ad networks (Google AdSense, Carbon Ads), popups, and third-party ad trackers are permanently banned.
-- **Env-gated native sponsors:** House cross-promotion is prioritized; static, privacy-respecting native sponsor slots are allowed on official `*.satisium.com` deployments only when env-gated and disabled by default on local Zero-Key Boot and forks.
+- Programmatic display ad networks (e.g., Google AdSense, Carbon) and third-party ad trackers are permanently banned.
+- House and partner cross-promotion stays static, minimal, and env-gated.

@@ -8,15 +8,17 @@
     "styles/motion/motion.generated.*",
     "src/styles/motion/motion.generated.*",
     "styles/app-chrome.css",
-    "src/styles/app-chrome.css"
+    "src/styles/app-chrome.css",
+    "src/core/presets/**"
   ],
   "scopes": {
     "app": {
       "exclusiveAttributes": [],
       "exclusiveExports": [],
       "paths": [
-        "src/app/**",
-        "src/components/**"
+        "src/app/(studio)/**",
+        "src/components/studio/**",
+        "src/components/app/**"
       ]
     },
     "docs": {
@@ -24,9 +26,7 @@
       "exclusiveExports": [],
       "paths": [
         "src/app/(site)/docs/**",
-        "src/app/docs/**",
         "src/components/docs/**",
-        "src/components/mdx/**",
         "src/components/mdx-components.tsx"
       ]
     },
@@ -38,10 +38,8 @@
         "motionLandingPresets"
       ],
       "paths": [
-        "src/app/(marketing)/**",
         "src/app/(site)/page.tsx",
-        "src/components/home/**",
-        "src/components/landing/**"
+        "src/components/home/**"
       ]
     }
   },
