@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function CookiesPage() {
   return (
     <main className="mx-auto max-w-2xl px-6 py-16">
-      <header className="space-y-2 border-b border-border pb-6">
+      <header className="space-y-2 border-border pb-6">
         <Link
           href="/"
           data-type-role="caption"

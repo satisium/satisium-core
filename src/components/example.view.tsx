@@ -87,7 +87,7 @@ export function ExampleView({
               )}
             </div>
 
-            <div className="h-1.5 w-full overflow-hidden rounded-full border border-border bg-muted">
+            <div className="h-1.5 w-full overflow-hidden rounded-full border-border bg-muted">
               <div
                 className="h-full bg-primary motion-micro"
                 style={{ width: `${Math.round(readout.ratio * 100)}%` }}
