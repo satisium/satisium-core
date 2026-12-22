@@ -75,14 +75,14 @@
   "scopes": {
     "app": {
       "paths": [
-        "src/app/**",
-        "src/components/**"
+        "src/app/(studio)/**",
+        "src/components/studio/**",
+        "src/components/app/**"
       ]
     },
     "docs": {
       "paths": [
         "src/app/(site)/docs/**",
-        "src/app/docs/**",
         "src/components/docs/**",
         "src/components/mdx/**",
         "src/components/mdx-components.tsx"
@@ -90,10 +90,8 @@
     },
     "landing": {
       "paths": [
-        "src/app/(marketing)/**",
         "src/app/(site)/page.tsx",
-        "src/components/home/**",
-        "src/components/landing/**"
+        "src/components/home/**"
       ]
     }
   },
