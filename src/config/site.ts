@@ -89,6 +89,6 @@ export const siteConfig = {
     company: "Satisium",
     jurisdiction: "India",
     updated: "2026-01-01",
-    contactEmail: "satisiumhq@gmail.com",
+    contactEmail: "hello@satisium.com",
   },
 } as const satisfies SiteConfig;
