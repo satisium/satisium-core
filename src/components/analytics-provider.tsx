@@ -21,10 +21,12 @@ export function CSPostHogProvider({ children }: { children: React.ReactNode }) {
 
     if (gaId) {
       initGa4(gaId, {
+        ecosystem: siteConfig.ecosystem,
+        group: siteConfig.group,
+        product_type: siteConfig.productType,
         app_id: siteConfig.appId,
         app_name: siteConfig.appName,
-        pillar: siteConfig.pillar,
-        cluster: siteConfig.cluster,
+        surface: siteConfig.surface,
       });
       updateGa4Consent(analyticsGranted);
     }
@@ -45,11 +47,11 @@ export function CSPostHogProvider({ children }: { children: React.ReactNode }) {
 
       posthog.register({
         ecosystem: siteConfig.ecosystem,
-        pillar: siteConfig.pillar,
-        cluster: siteConfig.cluster,
+        group: siteConfig.group,
         product_type: siteConfig.productType,
         app_id: siteConfig.appId,
         app_name: siteConfig.appName,
+        surface: siteConfig.surface,
       });
     } else {
       posthog.opt_out_capturing();

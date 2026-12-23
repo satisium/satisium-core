@@ -77,8 +77,12 @@ export async function trackEvent(
 
   const enrichedProperties = {
     ...properties,
+    ecosystem: siteConfig.ecosystem,
+    group: siteConfig.group,
+    product_type: siteConfig.productType,
     app_id: siteConfig.appId,
     app_name: siteConfig.appName,
+    surface: siteConfig.surface,
     app_version: siteConfig.version,
   };
 

@@ -87,14 +87,6 @@ export default {
       light: "oklch(0.145 0 0)",
       dark: "oklch(0.145 0 0)",
     },
-    "brand-product": {
-      light: "oklch(0.7400 0.1500 80.0000)",
-      dark: "oklch(0.8411 0.1336 85.6044)",
-    },
-    "brand-product-foreground": {
-      light: "oklch(0.145 0 0)",
-      dark: "oklch(0.145 0 0)",
-    },
     overlay: {
       light: "oklch(0.145 0 0 / 0.2)",
       dark: "oklch(0 0 0 / 0.55)",

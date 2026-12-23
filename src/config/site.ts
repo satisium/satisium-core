@@ -1,24 +1,27 @@
 import { env } from "@/lib/env";
 
 export type EcosystemPillar = "design" | "market" | "labs";
-export type ProductCluster =
-  | "foundations"
-  | "components"
-  | "motion"
-  | "media"
-  | "tooling"
-  | "marketplace"
-  | "talent"
-  | "labs";
+/** Aligned with satisium-org/ontology/params.json taxonomy.groups (ADR-020). */
+export type EcosystemGroup =
+  "org" | "plan" | "design" | "build" | "market-media" | "talent";
+/** Aligned with satisium-org/ontology/params.json taxonomy.product_types (ADR-020). */
 export type ProductType =
-  "studio" | "library" | "devtool" | "cli" | "marketplace" | "saas";
+  | "hub"
+  | "saas"
+  | "studio"
+  | "library"
+  | "devtool"
+  | "cli"
+  | "marketplace"
+  | "directory";
 export type AppStage = "alpha" | "beta" | "v1";
+/** Aligned with satisium-org/ontology/params.json taxonomy.surfaces (ADR-020). */
 export type AppSurface = "web" | "docs" | "cli";
 
 export interface SiteConfig {
   readonly ecosystem: "satisium";
   readonly pillar: EcosystemPillar;
-  readonly cluster: ProductCluster;
+  readonly group: EcosystemGroup;
   readonly productType: ProductType;
   readonly appId: string;
   readonly appName: string;
@@ -34,7 +37,6 @@ export interface SiteConfig {
   readonly tagline: string;
   readonly description: string;
   readonly attribution: string;
-  readonly brandAccent: string;
   readonly social: {
     readonly x: string;
     readonly twitterHandle: string;
@@ -53,8 +55,9 @@ export interface SiteConfig {
 export const siteConfig = {
   ecosystem: "satisium",
   pillar: "design",
-  cluster: "tooling",
-  productType: "devtool",
+  group: "org",
+  productType: "hub",
+  // Overwritten by `scripts/provision-app.mjs --product <id>` when bootstrapping a product repo.
   appId: "template",
   appName: "Satisium App",
   name: "Satisium App",
@@ -65,7 +68,6 @@ export const siteConfig = {
   description:
     "Reusable, zero-bloat Next.js App Router starter template for Satisium Design products.",
   attribution: "A tool by Satisium",
-  brandAccent: "#f2470c",
   domain: "app.satisium.com",
   url:
     env.NEXT_PUBLIC_APP_URL ??
