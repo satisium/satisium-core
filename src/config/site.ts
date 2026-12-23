@@ -39,6 +39,7 @@ export interface SiteConfig {
   readonly attribution: string;
   readonly social: {
     readonly x: string;
+    readonly threads?: string;
     readonly twitterHandle: string;
     readonly github: string;
     readonly discord: string;
@@ -80,6 +81,7 @@ export const siteConfig = {
   version: process.env.NEXT_PUBLIC_APP_VERSION ?? "0.1.0",
   social: {
     x: "https://x.com/satisium",
+    threads: "https://www.threads.com/@satisium",
     twitterHandle: "@iamsatish4564",
     github: "https://github.com/satisium",
     discord: "https://discord.gg/Jp3mJnqMT",
