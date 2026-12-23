@@ -4,7 +4,7 @@
  * Preset:    custom (standard: shadcn | emit: selectors | strategy: class)
  * Modes:     light (default, light), dark (dark) + invert
  * Scopes:    data-color-scope="app | docs | landing"
- * Shared:    background, foreground, card, card-foreground, popover, popover-foreground, primary, primary-foreground, secondary, secondary-foreground (+42 more)
+ * Shared:    background, foreground, card, card-foreground, popover, popover-foreground, primary, primary-foreground, secondary, secondary-foreground (+40 more)
  * Rules:     Use semantic CSS vars / mapped utilities ONLY. Never write raw
  *            #hex, rgb(), hsl(), oklch(), default palettes, or dark:* overrides.
  * ============================================================================ */
@@ -24,7 +24,6 @@
     --brand-foreground: oklch(0.985 0 0);
     --brand-group: oklch(0.636 0.198 293.689);
     --brand-group-foreground: oklch(0.145 0 0);
-    --brand-product-foreground: oklch(0.145 0 0);
     --chart-1: var(--brand);
     --chart-5: oklch(0.840 0.11 84.745);
     --sidebar-accent-foreground: var(--foreground);
@@ -57,7 +56,6 @@
     --destructive: oklch(0.500 0.195 27.325);
     --destructive-foreground: oklch(0.985 0 0);
     --border: oklch(0.895 0 0);
-    --brand-product: oklch(0.740 0.15 80);
     --chart-2: oklch(0.823 0.1 30.754);
     --chart-3: oklch(0.734 0.176 50.552);
     --chart-4: oklch(0.583 0.181 259.728);
@@ -96,7 +94,6 @@
     --destructive: oklch(0.590 0.19 25.331);
     --destructive-foreground: oklch(1.000 0 0);
     --border: oklch(0.255 0 0);
-    --brand-product: oklch(0.841 0.134 85.604);
     --chart-2: oklch(0.857 0.174 94.908);
     --chart-3: oklch(0.808 0.103 19.571);
     --chart-4: oklch(0.669 0.157 260.106);
@@ -136,7 +133,6 @@
     --destructive: oklch(0.500 0.195 27.325);
     --destructive-foreground: oklch(0.985 0 0);
     --border: oklch(0.895 0 0);
-    --brand-product: oklch(0.740 0.15 80);
     --chart-2: oklch(0.823 0.1 30.754);
     --chart-3: oklch(0.734 0.176 50.552);
     --chart-4: oklch(0.583 0.181 259.728);
@@ -175,7 +171,6 @@
     --destructive: oklch(0.590 0.19 25.331);
     --destructive-foreground: oklch(1.000 0 0);
     --border: oklch(0.255 0 0);
-    --brand-product: oklch(0.841 0.134 85.604);
     --chart-2: oklch(0.857 0.174 94.908);
     --chart-3: oklch(0.808 0.103 19.571);
     --chart-4: oklch(0.669 0.157 260.106);
@@ -220,7 +215,6 @@
     --destructive: oklch(0.590 0.19 25.331);
     --destructive-foreground: oklch(1.000 0 0);
     --border: oklch(0.255 0 0);
-    --brand-product: oklch(0.841 0.134 85.604);
     --chart-2: oklch(0.857 0.174 94.908);
     --chart-3: oklch(0.808 0.103 19.571);
     --chart-4: oklch(0.669 0.157 260.106);
@@ -258,7 +252,6 @@
     --destructive: oklch(0.500 0.195 27.325);
     --destructive-foreground: oklch(0.985 0 0);
     --border: oklch(0.895 0 0);
-    --brand-product: oklch(0.740 0.15 80);
     --chart-2: oklch(0.823 0.1 30.754);
     --chart-3: oklch(0.734 0.176 50.552);
     --chart-4: oklch(0.583 0.181 259.728);
@@ -297,7 +290,6 @@
     --destructive: oklch(0.590 0.19 25.331);
     --destructive-foreground: oklch(1.000 0 0);
     --border: oklch(0.255 0 0);
-    --brand-product: oklch(0.841 0.134 85.604);
     --chart-2: oklch(0.857 0.174 94.908);
     --chart-3: oklch(0.808 0.103 19.571);
     --chart-4: oklch(0.669 0.157 260.106);
@@ -335,7 +327,6 @@
     --destructive: oklch(0.500 0.195 27.325);
     --destructive-foreground: oklch(0.985 0 0);
     --border: oklch(0.895 0 0);
-    --brand-product: oklch(0.740 0.15 80);
     --chart-2: oklch(0.823 0.1 30.754);
     --chart-3: oklch(0.734 0.176 50.552);
     --chart-4: oklch(0.583 0.181 259.728);

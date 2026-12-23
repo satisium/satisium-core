@@ -2,8 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   type AppStage,
   type AppSurface,
+  type EcosystemGroup,
   type EcosystemPillar,
-  type ProductCluster,
   type ProductType,
   type SiteConfig,
   siteConfig,
@@ -47,15 +47,15 @@ describe("siteConfig taxonomy contract", () => {
   it("conforms to the locked Satisium SiteConfig taxonomy and canonical socials", () => {
     const config: SiteConfig = siteConfig;
     const pillar: EcosystemPillar = config.pillar;
-    const cluster: ProductCluster = config.cluster;
+    const group: EcosystemGroup = config.group;
     const productType: ProductType = config.productType;
     const stage: AppStage = config.stage;
     const surface: AppSurface = config.surface;
 
     expect(config.ecosystem).toBe("satisium");
     expect(pillar).toBe("design");
-    expect(cluster).toBe("tooling");
-    expect(productType).toBe("devtool");
+    expect(group).toBe("org");
+    expect(productType).toBe("hub");
     expect(stage).toBe("alpha");
     expect(surface).toBe("web");
     expect(config.social.discord).toBe("https://discord.gg/Jp3mJnqMT");
@@ -142,8 +142,12 @@ describe("analytics helpers", () => {
 
     const expectedPayload = {
       source: "header",
+      ecosystem: siteConfig.ecosystem,
+      group: siteConfig.group,
+      product_type: siteConfig.productType,
       app_id: siteConfig.appId,
       app_name: siteConfig.appName,
+      surface: siteConfig.surface,
       app_version: siteConfig.version,
     };
     expect(captureMock).toHaveBeenCalledTimes(1);
