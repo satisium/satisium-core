@@ -4,7 +4,7 @@
 
 ## Core Invariants
 
-- **Philosophy:** Everything is Code. Context is Premium. Zero proprietary runtime lock-in (`@satisium/*`).
+- **Philosophy:** Everything is Code. Code-native design engineering tools. Zero proprietary runtime lock-in (`@satisium/*`).
 - **Zero-Key Boot:** Must boot, lint, typecheck, test, and build cleanly with an empty `.env.local`.
 - **5-Zone Separation:** `src/config/site.ts` (identity), `.satisium/plan/` (lifecycle), OKLCH semantic tokens only, `src/core/` (100% pure TS), `*.view.tsx` (dumb UI), `*.container.tsx` (wiring), `*.fixtures.ts` (mock states), `src/lib/*` (platform seams).
 - **Spine Ownership (`spine-manifest.json`):** `umbrella_owned` files (`scripts/`, `src/styles/*`, `.agents/skills/*`, CSP/analytics/legal) sync from `satisium-core`; `app_owned` files stay local.
