@@ -109,7 +109,7 @@ export default function RootLayout({
               "@graph": [
                 {
                   "@type": "Organization",
-                  name: "The Satisium Umbrella",
+                  name: "Satisium",
                   url: "https://satisium.com",
                   sameAs: [siteConfig.social.x, siteConfig.social.github],
                 },

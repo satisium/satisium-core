@@ -7,7 +7,7 @@ description: "Apply whenever creating brand lockups, social assets, Discord chan
 
 ## Brand Lockup & Identity
 
-- **Parent Umbrella:** `The Satisium Umbrella`
+- **Parent Organization:** `Satisium`
 - **Attribution:** `"A tool by Satisium"`
 - **Signature Accent:** `#f2470c` (Vermillion) on monochrome Quiet Precision baseline (`#f8f8f8` / `#090809`).
 - **Primary Handle:** `@iamsatish4564` on X (`https://x.com/iamsatish4564`).
