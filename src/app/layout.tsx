@@ -68,19 +68,28 @@ export const metadata: Metadata = {
     url: siteConfig.url,
     images: [
       {
-        url: "/api/og",
+        url: "https://assets.satisium.com/brand/og/v2/home.png",
         width: 1200,
         height: 630,
+        type: "image/png",
         alt: siteConfig.name,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
+    site: "@satisium",
     creator: siteConfig.social.twitterHandle,
     title: siteConfig.name,
     description: siteConfig.description,
-    images: ["/api/og"],
+    images: [
+      {
+        url: "https://assets.satisium.com/brand/og/v2/home.png",
+        width: 1200,
+        height: 630,
+        alt: siteConfig.name,
+      },
+    ],
   },
 };
 
@@ -111,7 +120,19 @@ export default function RootLayout({
                   "@type": "Organization",
                   name: "Satisium",
                   url: "https://satisium.com",
-                  sameAs: [siteConfig.social.x, siteConfig.social.github],
+                  founder: {
+                    "@type": "Person",
+                    name: "Satish Kumar",
+                    url: "https://x.com/iamsatish4564",
+                  },
+                  sameAs: [
+                    "https://satisium.com",
+                    siteConfig.social.x,
+                    siteConfig.social.threads,
+                    siteConfig.social.instagram,
+                    siteConfig.social.github,
+                    siteConfig.social.discord,
+                  ].filter(Boolean),
                 },
                 {
                   "@type": "WebSite",

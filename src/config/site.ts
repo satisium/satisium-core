@@ -65,9 +65,9 @@ export const siteConfig = {
   shortName: "Satisium",
   titleTemplate: "%s | Satisium App",
   defaultTitle: "Satisium App | Satisium",
-  tagline: "Quiet precision for design engineering.",
+  tagline: "Everything is Code.",
   description:
-    "Reusable, zero-bloat Next.js App Router starter template for Satisium Design products.",
+    "Reusable, zero-bloat Next.js App Router starter for Satisium Design products. Pre-wired for OKLCH tokens, SEO, analytics, and Cloudflare.",
   attribution: "A tool by Satisium",
   domain: "app.satisium.com",
   url:
