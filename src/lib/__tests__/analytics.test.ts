@@ -58,7 +58,7 @@ describe("siteConfig taxonomy contract", () => {
     expect(productType).toBe("hub");
     expect(stage).toBe("alpha");
     expect(surface).toBe("web");
-    expect(config.social.discord).toBe("https://discord.gg/Jp3mJnqMT");
+    expect(config.social.discord).toBe("https://discord.gg/hKz3jqAnAj");
     expect(config.social.x).toBe("https://x.com/satisium");
     expect(config.social.instagram).toBe("https://www.instagram.com/satisium/");
     expect(config.social.github).toBe("https://github.com/satisium");
