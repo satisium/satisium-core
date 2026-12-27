@@ -84,7 +84,7 @@ export const siteConfig = {
     threads: "https://www.threads.com/@satisium",
     twitterHandle: "@iamsatish4564",
     github: "https://github.com/satisium",
-    discord: "https://discord.gg/Jp3mJnqMT",
+    discord: "https://discord.gg/hKz3jqAnAj",
     instagram: "https://www.instagram.com/satisium/",
   },
   legal: {
