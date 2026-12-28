@@ -20,6 +20,7 @@ export function buildCsp({
     ...(isProd ? [] : ["'unsafe-eval'"]),
     "https://www.googletagmanager.com",
     "https://us-assets.i.posthog.com",
+    "https://static.cloudflareinsights.com",
     ...extraScript,
   ];
 
@@ -34,6 +35,7 @@ export function buildCsp({
     "https://region1.google-analytics.com",
     "https://us.i.posthog.com",
     "https://us-assets.i.posthog.com",
+    "https://cloudflareinsights.com",
     ...(errorTracking
       ? ["https://*.ingest.sentry.io", "https://*.ingest.us.sentry.io"]
       : []),

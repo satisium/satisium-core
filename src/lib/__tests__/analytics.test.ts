@@ -160,3 +160,73 @@ describe("analytics helpers", () => {
     );
   });
 });
+
+describe("analytics & CSP invariants", () => {
+  it("pushes Arguments objects (not plain Arrays) into window.dataLayer", async () => {
+    const prevWindow = globalThis.window;
+    const prevDocument = globalThis.document;
+    const dataLayer: unknown[] = [];
+
+    vi.resetModules();
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("NEXT_PUBLIC_APP_ENV", "production");
+
+    const fakeWindow = { dataLayer } as unknown as Window & typeof globalThis;
+    const fakeDocument = {
+      getElementById: () => null,
+      createElement: () => ({ id: "", async: false, src: "" }),
+      head: { appendChild: () => undefined },
+    } as unknown as Document;
+
+    Object.defineProperty(globalThis, "window", {
+      value: fakeWindow,
+      configurable: true,
+    });
+    Object.defineProperty(globalThis, "document", {
+      value: fakeDocument,
+      configurable: true,
+    });
+
+    try {
+      const { initGa4 } = await import("../analytics");
+      initGa4("G-TEST123456", { app_id: "core-test" });
+
+      expect(dataLayer.length).toBeGreaterThan(0);
+      expect(Object.prototype.toString.call(dataLayer[0])).toBe(
+        "[object Arguments]",
+      );
+      expect(Array.isArray(dataLayer[0])).toBe(false);
+    } finally {
+      Object.defineProperty(globalThis, "window", {
+        value: prevWindow,
+        configurable: true,
+      });
+      Object.defineProperty(globalThis, "document", {
+        value: prevDocument,
+        configurable: true,
+      });
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("allows Cloudflare Web Analytics and assets origins in public/_headers CSP", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const headers = fs.readFileSync(
+      path.resolve(process.cwd(), "public/_headers"),
+      "utf8",
+    );
+    const cspLine = headers
+      .split("\n")
+      .find((line) => line.trim().startsWith("Content-Security-Policy:"));
+
+    expect(cspLine).toBeDefined();
+    expect(cspLine).toMatch(
+      /script-src[^;]*https:\/\/static\.cloudflareinsights\.com/,
+    );
+    expect(cspLine).toMatch(
+      /connect-src[^;]*https:\/\/cloudflareinsights\.com/,
+    );
+    expect(cspLine).toMatch(/connect-src[^;]*https:\/\/assets\.satisium\.com/);
+  });
+});
